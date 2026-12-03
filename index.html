@@ -140,6 +140,11 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 .annex-sec > header h4{font-family:var(--f-display);font-size:21px;font-weight:600;margin:0}
 .annex-sec > header .mono{color:var(--muted)}
 .annex-fig{background:#fff;padding:8px;text-align:center}
+.off-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 20px}
+.off-grid figure{margin:0;padding:8px;background:#fff}
+.off-grid a{display:block;text-decoration:none}
+.off-fig img,.off-grid img{display:block;width:100%;height:auto;background:#fff}
+.off-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
 .annex-fig img{max-width:100%;max-height:900px;height:auto}
 @media print{.annex-sec{break-before:page}.annex-fig img{max-height:170mm}.annex-sec .tbl{break-inside:auto}}
 .menu-btn{display:none}
@@ -389,6 +394,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 </ul>
 </figure>
 
+
 <h3 id="catalogue">Index du catalogue 99574-09Y</h3>
 <p>Les sections sont listées dans l'ordre du catalogue en ligne, qui n'a pas de numéros de figure. Les codes de modèle (12Ss, 9SX…) indiquent la variante concernée.</p>
 <div class="tbl"><table>
@@ -408,7 +414,6 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <p>Pour cette intervention, ouvrez en priorité <b>Transmission Gears</b>, <b>Belts &amp; Sprockets</b>, <b>Primary Cover</b>, <b>Clutch</b>, <b>Crankcase &amp; Gearcase</b> et <b>Engine Mounts</b>.</p>
 
 <h3 id="sortie">Schéma de la sortie de boîte (carter droit)</h3>
-
 <p>Ce schéma de principe montre l'ordre des pièces sur l'axe de sortie. Il ne remplace pas la vue éclatée « Transmission Gears » du catalogue, qui fait foi pour les références.</p>
 <figure>
 <div class="diag-box">
@@ -453,26 +458,29 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 </svg>
 </div>
 <figcaption>Schéma de principe, sans échelle. En orange : les pièces remplacées obligatoirement.</figcaption>
+<ul class="legend"><li><b>1</b> Arbre primaire</li><li><b>2</b> Pignon de 5e</li><li><b>3</b> Aiguilles (×2)</li><li><b>4</b> Carter droit</li><li><b>5</b> Roulement de sortie</li><li><b>6</b> Circlip</li><li><b>7</b> Joint spi</li><li><b>8</b> Entretoise</li><li><b>9</b> Joint torique</li><li><b>10</b> Poulie avant</li><li><b>11</b> Écrou</li><li><b>12</b> Plaque de blocage</li><li><b>13</b> Vis (×2)</li></ul>
 </figure>
+<div class="off-links"><a class="btn" href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#TRANSMISSION_GEARS" target="_blank" rel="noopener">Vue officielle : Transmission Gears</a><a class="btn ghost" href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#BELTS_SPROCKETS" target="_blank" rel="noopener">Vue officielle : Belts &amp; Sprockets</a></div>
+
 <div class="tbl"><table>
-<thead><tr><th>N°</th><th>Pièce</th><th>Référence H-D</th><th>Action</th></tr></thead>
+<thead><tr><th>Repère catalogue</th><th>Pièce</th><th>Référence H-D</th><th>Action</th></tr></thead>
 <tbody>
-<tr><td class="mono">1</td><td>Arbre primaire de boîte (mainshaft)</td><td class="mono">—</td><td>Contrôler les portées des aiguilles</td></tr>
-<tr><td class="mono">2</td><td>Pignon de 5e, ou pignon de sortie (main drive gear)</td><td class="mono">35159-06</td><td>Contrôler dentures, crabots et cannelures</td></tr>
-<tr><td class="mono">3</td><td>Roulements à aiguilles dans le pignon de 5e (×2)</td><td class="mono">35051-89A</td><td>Remplacer s'ils sont marqués ou s'ils accrochent</td></tr>
-<tr><td class="mono">—</td><td>Joint en bout de pignon de 5e (côté intérieur, non dessiné)</td><td class="mono">12030</td><td>Neuf</td></tr>
-<tr><td class="mono">4</td><td>Carter gauche, alésage du roulement</td><td class="mono">—</td><td>Contrôler la lèvre de butée, l'ovalisation et les rayures</td></tr>
-<tr><td class="mono">5</td><td><b>Roulement de sortie de boîte</b> (main drive gear bearing)</td><td class="mono">8964</td><td><b>Neuf, obligatoire</b></td></tr>
-<tr><td class="mono">6</td><td>Circlip d'arrêt du roulement</td><td class="mono">11161</td><td>Neuf, chanfrein vers l'extérieur</td></tr>
-<tr><td class="mono">7</td><td>Joint spi de carter (sortie de boîte)</td><td class="mono">12074</td><td><b>Neuf, obligatoire</b></td></tr>
-<tr><td class="mono">8</td><td>Entretoise de sortie (portée du joint spi)</td><td class="mono">40254-02</td><td>Remplacer si la portée est rayée ou creusée</td></tr>
-<tr><td class="mono">9</td><td>Joint torique, sur le pignon de 5e sous l'entretoise</td><td class="mono">11113</td><td>Neuf</td></tr>
-<tr><td class="mono">10</td><td>Poulie avant, 27 dents</td><td class="mono">40288-95</td><td>Contrôler les dents et les cannelures</td></tr>
-<tr><td class="mono">11</td><td>Écrou de poulie, <b>pas à gauche</b></td><td class="mono">35211-91B</td><td>Neuf conseillé</td></tr>
-<tr><td class="mono">12</td><td>Plaque de blocage</td><td class="mono">40251-92A</td><td>Neuve conseillée</td></tr>
-<tr><td class="mono">13</td><td>Vis de plaque de blocage (×2)</td><td class="mono">3594</td><td>3 remontages au maximum, neuves conseillées</td></tr>
+<tr><td class="mono">—</td><td>Arbre primaire de boîte (mainshaft)</td><td class="mono">—</td><td>Contrôler les portées des aiguilles</td></tr>
+<tr><td class="mono">TG 20</td><td>Pignon de 5e, ou pignon de sortie (main drive gear)</td><td class="mono">35159-06</td><td>Contrôler dentures, crabots et cannelures</td></tr>
+<tr><td class="mono">TG 17</td><td>Roulements à aiguilles dans le pignon de 5e (×2)</td><td class="mono">35051-89A</td><td>Remplacer s'ils sont marqués ou s'ils accrochent</td></tr>
+<tr><td class="mono">TG 13</td><td>Joint en bout de pignon de 5e (côté intérieur)</td><td class="mono">12030</td><td>Neuf</td></tr>
+<tr><td class="mono">—</td><td>Carter droit, alésage du roulement</td><td class="mono">—</td><td>Contrôler la lèvre de butée, l'ovalisation et les rayures</td></tr>
+<tr><td class="mono">TG 6</td><td><b>Roulement de sortie de boîte</b> (main drive gear bearing)</td><td class="mono">8964</td><td><b>Neuf, obligatoire</b></td></tr>
+<tr><td class="mono">TG 12</td><td>Circlip d'arrêt du roulement</td><td class="mono">11161</td><td>Neuf, chanfrein vers l'extérieur</td></tr>
+<tr><td class="mono">TG 14</td><td>Joint spi de carter (sortie de boîte)</td><td class="mono">12074</td><td><b>Neuf, obligatoire</b></td></tr>
+<tr><td class="mono">BS 11</td><td>Entretoise de sortie (portée du joint spi)</td><td class="mono">40254-02</td><td>Remplacer si la portée est rayée ou creusée</td></tr>
+<tr><td class="mono">TG 11</td><td>Joint torique, sur le pignon de 5e sous l'entretoise</td><td class="mono">11113</td><td>Neuf</td></tr>
+<tr><td class="mono">BS 12</td><td>Poulie avant, 27 dents</td><td class="mono">40288-95</td><td>Contrôler les dents et les cannelures</td></tr>
+<tr><td class="mono">BS 7</td><td>Écrou de poulie, <b>pas à gauche</b></td><td class="mono">35211-91B</td><td>Neuf conseillé</td></tr>
+<tr><td class="mono">BS 10</td><td>Plaque de blocage</td><td class="mono">40251-92A</td><td>Neuve conseillée</td></tr>
+<tr><td class="mono">BS 1</td><td>Vis de plaque de blocage (×2)</td><td class="mono">3594</td><td>3 remontages au maximum, neuves conseillées</td></tr>
 </tbody></table></div>
-<p class="hint">Références confirmées sur la vue éclatée officielle « Transmission Gears » du catalogue 99574-09Y (repères 6, 11, 12, 13, 14, 17 et 20) et « Belts &amp; Sprockets ». La moto a 17 ans : demandez au concessionnaire si une référence a été remplacée par une nouvelle.</p>
+<p class="hint">Références confirmées sur la vue éclatée officielle « Transmission Gears » du catalogue 99574-09Y (TG) et « Belts &amp; Sprockets » (BS). La moto a 17 ans : demandez au concessionnaire si une référence a été remplacée par une nouvelle.</p>
 
 </section>
 
