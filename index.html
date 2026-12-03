@@ -145,6 +145,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
 .off-grid a{display:block;text-decoration:none}
 .off-fig img,.off-grid img{display:block;width:100%;height:auto;background:#fff}
 .off-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.manref{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.manref>span{font:12px var(--f-mono);color:var(--muted)}
+.manref a{font:600 13px var(--f-body);padding:7px 10px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;color:var(--accent)}
+.manref a.loc{border-style:dashed}
 .annex-fig img{max-width:100%;max-height:900px;height:auto}
 @media print{.annex-sec{break-before:page}.annex-fig img{max-height:170mm}.annex-sec .tbl{break-inside:auto}}
 .menu-btn{display:none}
@@ -258,7 +262,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
   <p>Changer le roulement de sortie de boîte impose de <b>sortir le moteur et d'ouvrir les carters</b>. Faites d'abord l'<a href="#analyse">analyse du bruit</a> : elle peut éviter ce chantier.</p>
 </div>
 <div class="tiles">
-  <a class="tile hot" href="#analyse"><span class="k">1</span><b>Analyse du bruit</b><span>9 étapes pour conclure avant de démonter</span></a>
+  <a class="tile hot" href="#analyse"><span class="k">1</span><b>Analyse du bruit</b><span>10 étapes pour conclure avant de démonter</span></a>
   <a class="tile" href="#procedure"><span class="k">2</span><b>Marche à suivre</b><span>11 phases, étapes à cocher</span></a>
   <a class="tile" href="#couples"><span class="k">Nm</span><b>Couples de serrage</b><span>Recherche rapide</span></a>
   <a class="tile" href="#kit"><span class="k">✓</span><b>Pièces et outils</b><span>Listes à cocher, fiche d'intervention</span></a>
@@ -325,7 +329,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <thead><tr><th>Section du catalogue 99574-09Y</th><th>Contenu</th><th>Lien</th></tr></thead>
 <tbody>
 <tr><td><b>Transmission Gears</b></td><td>Pignon de 5e, roulement de sortie, circlip, joints, arbres</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#TRANSMISSION_GEARS" target="_blank" rel="noopener">Ouvrir</a></td></tr>
-<tr><td><b>Belts &amp; Sprockets</b></td><td>Poulie avant, écrou, plaque de blocage, entretoise, courroie, galet</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#BELTS_SPROCKETS" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td><b>Belts &amp; Sprockets</b></td><td>Poulie avant, écrou, plaque de blocage, courroie, galet, chaîne primaire</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#BELTS_SPROCKETS" target="_blank" rel="noopener">Ouvrir</a></td></tr>
 <tr><td>Primary Cover &amp; Chain Tensioner</td><td>Carter primaire, joints, tendeur de chaîne</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#PRIMARY_COVER_CHAIN_TENSIONER" target="_blank" rel="noopener">Ouvrir</a></td></tr>
 <tr><td>Clutch</td><td>Embrayage, cloche, disques, ressort diaphragme</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#CLUTCH" target="_blank" rel="noopener">Ouvrir</a></td></tr>
 <tr><td>Crankcase &amp; Gearcase</td><td>Carters, roulements de vilebrequin, joints de carter</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#CRANKCASE_GEARCASE" target="_blank" rel="noopener">Ouvrir</a></td></tr>
@@ -435,7 +439,6 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
   <rect x="462" y="142" width="6" height="96" class="d-small"/>
   <rect x="500" y="150" width="18" height="80" class="d-hot"/>
   <rect x="548" y="168" width="52" height="44" class="d-part"/>
-  <rect x="620" y="174" width="8" height="32" rx="4" class="d-small"/>
   <rect x="660" y="80" width="40" height="220" class="d-part"/>
   <rect x="730" y="160" width="30" height="60" class="d-part"/>
   <rect x="785" y="130" width="8" height="120" class="d-part"/>
@@ -449,16 +452,15 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
     <line x1="465" y1="238" x2="465" y2="301"/><circle cx="465" cy="316" r="14"/><text x="465" y="321">6</text>
     <line x1="509" y1="150" x2="509" y2="66"/><circle cx="509" cy="52" r="14"/><text x="509" y="57">7</text>
     <line x1="574" y1="212" x2="574" y2="301"/><circle cx="574" cy="316" r="14"/><text x="574" y="321">8</text>
-    <line x1="624" y1="174" x2="624" y2="66"/><circle cx="624" cy="52" r="14"/><text x="624" y="57">9</text>
-    <line x1="680" y1="300" x2="680" y2="302"/><circle cx="680" cy="316" r="14"/><text x="680" y="321">10</text>
-    <line x1="745" y1="220" x2="745" y2="301"/><circle cx="745" cy="316" r="14"/><text x="745" y="321">11</text>
-    <line x1="789" y1="130" x2="789" y2="66"/><circle cx="789" cy="52" r="14"/><text x="789" y="57">12</text>
-    <line x1="837" y1="240" x2="837" y2="301"/><circle cx="837" cy="316" r="14"/><text x="837" y="321">13</text>
+    <line x1="680" y1="300" x2="680" y2="302"/><circle cx="680" cy="316" r="14"/><text x="680" y="321">9</text>
+    <line x1="745" y1="220" x2="745" y2="301"/><circle cx="745" cy="316" r="14"/><text x="745" y="321">10</text>
+    <line x1="789" y1="130" x2="789" y2="66"/><circle cx="789" cy="52" r="14"/><text x="789" y="57">11</text>
+    <line x1="837" y1="240" x2="837" y2="301"/><circle cx="837" cy="316" r="14"/><text x="837" y="321">12</text>
   </g>
 </svg>
 </div>
 <figcaption>Schéma de principe, sans échelle. En orange : les pièces remplacées obligatoirement.</figcaption>
-<ul class="legend"><li><b>1</b> Arbre primaire</li><li><b>2</b> Pignon de 5e</li><li><b>3</b> Aiguilles (×2)</li><li><b>4</b> Carter droit</li><li><b>5</b> Roulement de sortie</li><li><b>6</b> Circlip</li><li><b>7</b> Joint spi</li><li><b>8</b> Entretoise</li><li><b>9</b> Joint torique</li><li><b>10</b> Poulie avant</li><li><b>11</b> Écrou</li><li><b>12</b> Plaque de blocage</li><li><b>13</b> Vis (×2)</li></ul>
+<ul class="legend"><li><b>1</b> Arbre primaire</li><li><b>2</b> Pignon de 5e</li><li><b>3</b> Aiguilles (×2)</li><li><b>4</b> Carter droit</li><li><b>5</b> Roulement de sortie</li><li><b>6</b> Circlip</li><li><b>7</b> Joint spi</li><li><b>8</b> Bague intérieure du roulement (portée du joint spi)</li><li><b>9</b> Poulie avant</li><li><b>10</b> Écrou</li><li><b>11</b> Plaque de blocage</li><li><b>12</b> Vis (×2)</li></ul>
 </figure>
 <div class="off-links"><a class="btn" href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#TRANSMISSION_GEARS" target="_blank" rel="noopener">Vue officielle : Transmission Gears</a><a class="btn ghost" href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#BELTS_SPROCKETS" target="_blank" rel="noopener">Vue officielle : Belts &amp; Sprockets</a></div>
 
@@ -470,11 +472,11 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <tr><td class="mono">TG 17</td><td>Roulements à aiguilles dans le pignon de 5e (×2)</td><td class="mono">35051-89A</td><td>Remplacer s'ils sont marqués ou s'ils accrochent</td></tr>
 <tr><td class="mono">TG 13</td><td>Joint en bout de pignon de 5e (côté intérieur)</td><td class="mono">12030</td><td>Neuf</td></tr>
 <tr><td class="mono">—</td><td>Carter droit, alésage du roulement</td><td class="mono">—</td><td>Contrôler la lèvre de butée, l'ovalisation et les rayures</td></tr>
-<tr><td class="mono">TG 6</td><td><b>Roulement de sortie de boîte</b> (main drive gear bearing)</td><td class="mono">8964</td><td><b>Neuf, obligatoire</b></td></tr>
+<tr><td class="mono">TG 6</td><td><b>Roulement de sortie de boîte</b> (main drive gear bearing). Sa bague intérieure se prolonge par une entretoise intégrée, sur laquelle frotte la lèvre du joint spi</td><td class="mono">8964</td><td><b>Neuf, obligatoire</b></td></tr>
 <tr><td class="mono">TG 12</td><td>Circlip d'arrêt du roulement</td><td class="mono">11161</td><td>Neuf, chanfrein vers l'extérieur</td></tr>
 <tr><td class="mono">TG 14</td><td>Joint spi de carter (sortie de boîte)</td><td class="mono">12074</td><td><b>Neuf, obligatoire</b></td></tr>
-<tr><td class="mono">BS 11</td><td>Entretoise de sortie (portée du joint spi)</td><td class="mono">40254-02</td><td>Remplacer si la portée est rayée ou creusée</td></tr>
-<tr><td class="mono">TG 11</td><td>Joint torique, sur le pignon de 5e sous l'entretoise</td><td class="mono">11113</td><td>Neuf</td></tr>
+<tr><td class="mono">TG 11</td><td>Joint torique, dans la gorge du pignon de 5e (posé avant de tirer le pignon dans le roulement)</td><td class="mono">11113</td><td>Neuf</td></tr>
+<tr><td class="mono">TG 7</td><td>Roulement à aiguilles fermé de l'arbre secondaire (carter droit). Il tourne aussi quand on tourne la poulie</td><td class="mono">8966</td><td>Contrôler, remplacer au moindre doute (§5.13)</td></tr>
 <tr><td class="mono">BS 12</td><td>Poulie avant, 27 dents</td><td class="mono">40288-95</td><td>Contrôler les dents et les cannelures</td></tr>
 <tr><td class="mono">BS 7</td><td>Écrou de poulie, <b>pas à gauche</b></td><td class="mono">35211-91B</td><td>Neuf conseillé</td></tr>
 <tr><td class="mono">BS 10</td><td>Plaque de blocage</td><td class="mono">40251-92A</td><td>Neuve conseillée</td></tr>
@@ -496,7 +498,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
       <li>Aucun jeu radial de la poulie, aucun bruit anormal.</li>
       <li>Niveau du primaire stable ou en baisse lente.</li>
     </ul>
-    <p style="margin-top:8px"><b>Intervention :</b> joint spi, entretoise et joint torique, moteur en place. Durée indicative : 3 à 4 h. <a href="#optA">Voir l'option A</a>.</p>
+    <p style="margin-top:8px"><b>Intervention :</b> joint spi de carter seul, moteur en place (hors manuel). Durée indicative : 3 à 4 h. <a href="#optA">Voir l'option A</a>.</p>
   </div>
   <div>
     <h4>Roulement fatigué → Option B</h4>
@@ -506,13 +508,13 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
       <li>Particules métalliques sur le bouchon magnétique du primaire.</li>
       <li>Fuite qui revient alors que le joint vient d'être changé.</li>
     </ul>
-    <p style="margin-top:8px"><b>Intervention :</b> dépose du moteur et ouverture des carters. Durée indicative : 25 à 30 h d'atelier. <a href="#procedure">Voir la marche à suivre</a>.</p>
+    <p style="margin-top:8px"><b>Intervention :</b> dépose du moteur et ouverture des carters. Durée indicative : 25 à 30 h d'atelier (estimation, hors manuel). <a href="#procedure">Voir la marche à suivre</a>.</p>
   </div>
 </div>
 <div class="crit">
   <p class="ttl">Points critiques du diagnostic</p>
   <ul>
-    <li>Une fuite derrière la poulie peut venir de <b>trois endroits</b> : le joint spi de carter, le joint en bout de pignon de 5e (l'huile sort alors le long de l'arbre primaire) ou le joint torique du pignon de 5e. Dégraissez, roulez 10 km, puis observez d'où vient l'huile.</li>
+    <li>Une fuite derrière la poulie peut venir de <b>trois endroits</b> : le joint spi de carter, le joint en bout de pignon de 5e (l'huile sort alors le long de l'arbre primaire) ou le joint torique du pignon de 5e. Seul le premier se remplace moteur en place. Dégraissez, roulez 10 km, puis observez d'où vient l'huile.</li>
     <li>Contrôlez le jeu <b>courroie déposée</b>. Avec la courroie, sa tension masque le jeu.</li>
     <li>Avant d'ouvrir les carters pour un problème de sélection, vérifiez d'abord le niveau du primaire, le réglage d'embrayage, la tension de chaîne primaire et le serrage du pivot de sélecteur.</li>
   </ul>
@@ -549,29 +551,30 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 
 <h2><span class="num">04</span>Analyse : bruit à la poulie avant, courroie déposée</h2>
 <p class="lede">Cas observé : courroie déposée, roue arrière et galet tendeur déjà contrôlés et sains. Un bruit se fait entendre quand on tourne la poulie avant à la main. Cette analyse permet de conclure avant d'engager la dépose du moteur.</p>
-<p>Elle demande environ 1 h 30, une vidange du primaire et des pièces bon marché : joint torique de bouchon, éventuellement plaque et vis de blocage. Chaque étape indique le résultat normal et le résultat anormal. Notez les constats dans le <a href="#releve">relevé</a> en fin de chapitre.</p>
+<p>Elle demande environ 2 h, une vidange du primaire et des pièces bon marché : joint torique de bouchon, éventuellement plaque et vis de blocage. Chaque étape indique le résultat normal, le résultat anormal et ce que le test permet de conclure. Notez les constats dans le <a href="#releve">relevé</a> en fin de chapitre.</p>
+<div class="callout"><p class="ttl">Contrôles d'atelier, hors manuel</p><span class="manref" style="display:flex"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=455" target="_blank" rel="noopener">§5.17 · Poulie avant</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=438" target="_blank" rel="noopener">§5.12 · Pignon de 5e, roulement</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=49" target="_blank" rel="noopener">§1.9 · Huile primaire et boîte</a></span><p>Le manuel n'a pas de recherche de panne « boîte bruyante ». Ces tests sont des contrôles d'atelier, fondés sur le fonctionnement de la boîte décrit au manuel. La décision d'ouvrir le moteur reste celle du mécanicien.</p></div>
 
 <h3>Arbre de décision</h3>
 <div class="tree">
   <div class="q"><div><b class="step">ÉTAPES 1 À 3 · poulie en place</b>Rotation fluide, sans crantage ni grattement ? Aucun jeu radial ni axial ?</div>
     <div class="yes"><b>Oui</b>Continuer à l'étape 4.</div>
-    <div class="no"><b>Non : crantage net ou jeu mesurable</b>Usure interne très probable. Faire tout de même les étapes 4 à 8 pour le confirmer.</div></div>
-  <div class="q"><div><b class="step">ÉTAPES 4 À 6 · poulie et entretoise déposées</b>Le bruit disparaît-il quand on tourne le pignon de 5e nu ?</div>
-    <div class="yes"><b>Oui</b>La cause est externe : joint spi, entretoise, cannelures ou écrou. <strong>Option A</strong>, moteur en place.</div>
-    <div class="no"><b>Non</b>La cause est dans la boîte. Continuer aux étapes 7 et 8.</div></div>
-  <div class="q"><div><b class="step">ÉTAPES 7 ET 8 · pignon nu et aimant de vidange</b>Pas de jeu sur le pignon nu, aimant propre, clics légers et réguliers seulement ?</div>
-    <div class="yes"><b>Oui</b>Bruit de denture normal. Remonter et contrôler de nouveau après 500 km (étape 9).</div>
-    <div class="no"><b>Non : jeu, crantage ou paillettes</b>Usure interne confirmée. <strong>Option B</strong> : dépose du moteur et ouverture des carters.</div></div>
+    <div class="no"><b>Non : crantage net ou jeu mesurable</b>Usure interne très probable. Faire tout de même les étapes 4 à 9 pour le confirmer.</div></div>
+  <div class="q"><div><b class="step">ÉTAPES 4 À 6 · poulie déposée</b>Le bruit disparaît-il quand on tourne le pignon de 5e nu ?</div>
+    <div class="yes"><b>Oui</b>Le bruit venait de la poulie : écrou desserré, cannelures, plaque. <strong>Moteur en place</strong> : poulie, écrou, plaque et vis neufs.</div>
+    <div class="no"><b>Non</b>Le bruit est dans la boîte, ou c'est la lèvre du joint spi qui frotte. Continuer aux étapes 7 à 9.</div></div>
+  <div class="q"><div><b class="step">ÉTAPES 7 À 9 · 5e engagée, jeu, aimant</b>Pas de jeu sur le pignon nu, aimant propre, bruit faible et régulier seulement ?</div>
+    <div class="yes"><b>Oui</b>Bruit de denture normal, ou simple frottement du joint spi. Remonter et contrôler de nouveau après 500 km (étape 10).</div>
+    <div class="no"><b>Non : jeu, crantage ou paillettes</b>Usure interne confirmée. <strong>Option B</strong> : dépose du moteur et ouverture des carters. L'étape 7 dit quelle pièce regarder en premier.</div></div>
 </div>
 
 <article class="phase">
 <header><span class="ph">PRÉPARATION</span><h3>Conditions du test</h3><span class="dur">≈ 10 min</span></header>
 <div class="phase-body">
 <ol class="steps">
-<li>Batterie débranchée (câble −), pour que personne ne puisse lancer le démarreur.</li>
+<li>Batterie débranchée (câble −) pour les étapes 1 à 7A, pour que personne ne puisse lancer le démarreur.</li>
 <li>Boîte au <b>point mort</b>. Vérifiez-le en tournant la poulie : le moteur ne doit pas être entraîné.</li>
 <li>Moteur froid, atelier calme. Prévoyez deux personnes : l'une tourne, l'autre écoute.</li>
-<li>Matériel : comparateur sur support magnétique, stéthoscope de mécanicien, lampe, gants, bac de vidange, papier absorbant blanc, téléphone pour filmer avec le son.</li>
+<li>Matériel : comparateur sur support magnétique, stéthoscope de mécanicien, lampe, gants, sangle pour bloquer le levier d'embrayage, bac de vidange, papier absorbant blanc, téléphone pour filmer avec le son.</li>
 </ol>
 </div>
 </article>
@@ -581,12 +584,12 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <div class="phase-body">
 <p>Tournez lentement la poulie, 3 tours dans chaque sens, puis plus vite. Filmez avec le son. Notez le type de bruit et ce que l'on ressent dans la main.</p>
 <div class="expect">
-  <div class="ok"><b>Normal</b>Rotation fluide avec une légère résistance constante (huile). Petits clics réguliers liés au jeu entre les dents des pignons.</div>
+  <div class="ok"><b>Normal</b>Rotation fluide avec une légère résistance constante (huile, lèvre du joint). Petits clics réguliers liés au jeu entre les dents des pignons.</div>
   <div class="ko"><b>Anormal</b>Crantage ou points durs, grattement « sableux », grondement, résistance qui varie au cours d'un tour.</div>
 </div>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
 <li>La sensation dans la main compte plus que le bruit. Un roulement abîmé se sent : il « crante » ou « gratte ».</li>
-<li>Un frottement sec ou un couinement continu oriente vers la lèvre du joint spi sur l'entretoise.</li>
+<li>Un frottement sec ou un couinement continu, sans crantage, oriente vers la lèvre du joint spi, qui frotte sur la bague intérieure du roulement.</li>
 </ul></div>
 </div>
 </article>
@@ -612,7 +615,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 </ol>
 <div class="expect">
   <div class="ok"><b>Normal</b>Jeu radial et axial pratiquement nuls : quelques centièmes au plus, sans « clac » perceptible à la main.</div>
-  <div class="ko"><b>Anormal</b>Jeu perceptible à la main, ou mesurable et répétable au comparateur. Le roulement est usé.</div>
+  <div class="ko"><b>Anormal</b>Jeu perceptible à la main, ou mesurable et répétable au comparateur. Le roulement ou les aiguilles sont usés.</div>
 </div>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
 <li>Fixez le support du comparateur sur une partie rigide du carter, pas sur le cache-pignon.</li>
@@ -626,9 +629,9 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <header><span class="ph">ÉTAPE 4</span><h3>Déposer la poulie et contrôler le serrage</h3><span class="dur">≈ 20 min</span></header>
 <div class="phase-body">
 <ol class="steps">
-<li>Déposez les 2 vis et la plaque de blocage. Notez si la plaque et les vis étaient bien en place et serrées.</li>
-<li>Montez l'outil de maintien. Desserrez l'écrou avec une clé dynamométrique réglée en desserrage, ou au moins en notant l'effort. <b>Pas à gauche : il se desserre dans le sens des aiguilles d'une montre.</b></li>
-<li>Déposez la poulie, puis l'entretoise de sortie et son joint torique.</li>
+<li>Passez la 1re. Déposez les 2 vis et la plaque de blocage. Notez si la plaque et les vis étaient bien en place et serrées.</li>
+<li>Repassez au point mort et montez l'outil de maintien. Desserrez l'écrou en notant l'effort. <b>Pas à gauche : il se desserre dans le sens des aiguilles d'une montre.</b></li>
+<li>Déposez la poulie. Elle est montée directement sur le pignon de 5e : il n'y a pas d'entretoise derrière (§5.17).</li>
 </ol>
 <div class="expect">
   <div class="ok"><b>Normal</b>Écrou très serré : il a été monté à 67,8 Nm plus 30 à 40°. Plaque et vis en place.</div>
@@ -638,44 +641,75 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 </article>
 
 <article class="phase">
-<header><span class="ph">ÉTAPE 5</span><h3>Inspecter les pièces déposées</h3><span class="dur">≈ 15 min</span></header>
+<header><span class="ph">ÉTAPE 5</span><h3>Inspecter le joint, les cannelures et la poulie</h3><span class="dur">≈ 15 min</span></header>
 <div class="phase-body">
 <ol class="steps">
-<li><b>Entretoise.</b> Regardez la portée du joint spi : sillon, rayures, trace bleuie (échauffement), dépôt dur.</li>
 <li><b>Joint spi</b> (en place dans le carter) : lèvre fendue, durcie, retournée, suintement d'huile.</li>
+<li><b>Portée du joint</b> : c'est la bague intérieure du roulement, visible au centre du joint. Cherchez un sillon, des rayures, une trace bleuie (échauffement).</li>
 <li><b>Cannelures</b> de la poulie et du pignon de 5e : marques de matage, arêtes brillantes, jeu en rotation de la poulie remise sur le pignon.</li>
 <li><b>Fuite</b> : huile entre le pignon de 5e et l'arbre primaire (joint en bout de pignon) ou autour du joint spi.</li>
 </ol>
 <div class="expect">
-  <div class="ok"><b>Normal</b>Portée de l'entretoise lisse et régulière, joint souple et sec, cannelures nettes, aucun jeu en rotation de la poulie sur le pignon.</div>
-  <div class="ko"><b>Anormal</b>Entretoise creusée, joint abîmé, cannelures matées ou poulie qui tourne avec du jeu sur le pignon.</div>
+  <div class="ok"><b>Normal</b>Joint souple et sec, portée lisse, cannelures nettes, aucun jeu en rotation de la poulie sur le pignon.</div>
+  <div class="ko"><b>Anormal</b>Joint abîmé ou qui suinte, cannelures matées, poulie qui tourne avec du jeu sur le pignon.</div>
 </div>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
 <li>Des cannelures matées <b>sur le pignon de 5e</b> imposent de le remplacer, donc d'ouvrir les carters (option B). Des cannelures matées sur la poulie seule se règlent en remplaçant la poulie.</li>
+<li>Une portée de joint marquée fait partie du roulement : elle ne se remplace qu'avec lui (option B).</li>
 <li>Photographiez chaque pièce avant de la nettoyer.</li>
 </ul></div>
 </div>
 </article>
 
 <article class="phase">
-<header><span class="ph" style="color:var(--crit)">ÉTAPE 6</span><h3>Le test décisif : tourner le pignon de 5e nu</h3><span class="dur">≈ 10 min</span></header>
+<header><span class="ph">ÉTAPE 6</span><h3>Tourner le pignon de 5e nu, au point mort</h3><span class="dur">≈ 10 min</span></header>
 <div class="phase-body">
-<p>Poulie et entretoise déposées, le joint spi ne frotte plus sur rien. Tournez le pignon de 5e à la main, avec un gant sur les cannelures ou avec une clé à sangle, 3 tours dans chaque sens. Comparez avec la vidéo de l'étape 1.</p>
+<p>Tournez le pignon de 5e à la main, avec un gant sur les cannelures ou avec une clé à sangle, 3 tours dans chaque sens. Comparez avec la vidéo de l'étape 1.</p>
+<p>Au point mort, vous faites tourner le pignon de 5e, son roulement et ses aiguilles (l'arbre primaire reste immobile), ainsi que tout l'arbre secondaire et ses roulements. La lèvre du joint spi frotte toujours.</p>
 <div class="expect">
-  <div class="ok"><b>Le bruit a disparu</b>Il venait du joint spi, de l'entretoise ou du montage de la poulie. Conclusion : <strong>option A</strong>, moteur en place.</div>
-  <div class="ko"><b>Le bruit est toujours là</b>Il vient de l'intérieur de la boîte. Faites les étapes 7 et 8 pour savoir s'il est normal ou non.</div>
+  <div class="ok"><b>Le bruit a disparu</b>Il venait de la poulie ou de son montage. Moteur en place : poulie, écrou, plaque et vis neufs.</div>
+  <div class="ko"><b>Le bruit est toujours là</b>Il vient de la boîte (roulement de sortie, aiguilles, arbre secondaire, pignons) ou du joint spi. Faites les étapes 7 à 9.</div>
 </div>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Ce test ne désigne pas le roulement de sortie à lui seul : il dit seulement que le bruit n'est pas dans la poulie.</li>
 <li>N'utilisez ni pince ni étau sur les cannelures : une cannelure abîmée oblige à changer le pignon de 5e.</li>
-<li>Restez au point mort. En prise, le moteur est entraîné, et ses bruits et sa compression faussent le test.</li>
 </ul></div>
 </div>
 </article>
 
 <article class="phase">
-<header><span class="ph">ÉTAPE 7</span><h3>Jeu sur le pignon de 5e nu</h3><span class="dur">≈ 10 min</span></header>
+<header><span class="ph" style="color:var(--crit)">ÉTAPE 7</span><h3>Séparer les aiguilles du roulement de sortie</h3><span class="dur">≈ 20 min</span></header>
 <div class="phase-body">
-<p>Refaites la mesure de l'étape 3 directement sur le pignon de 5e : palpeur sur son épaulement, poussée radiale puis axiale à la main. Cette mesure est plus fiable, parce que les cannelures n'interviennent plus.</p>
+<p>La 5e est en prise directe (rapport 1:1, déduit du tableau des rapports du §5.2) : en 5e, le pignon de 5e et l'arbre primaire tournent ensemble, et les aiguilles du pignon ne travaillent plus.</p>
+<h4>7A · 5e engagée, moteur arrêté</h4>
+<ol class="steps">
+<li>Batterie toujours débranchée. Passez la 5e en tournant le pignon pour faciliter l'engagement.</li>
+<li>Tirez le levier d'embrayage et bloquez-le avec une sangle, pour ne pas entraîner le moteur.</li>
+<li>Tournez le pignon de 5e comme à l'étape 6 et comparez le bruit.</li>
+</ol>
+<h4>7B · moteur au ralenti, point mort, poulie immobile</h4>
+<ol class="steps">
+<li>Rebranchez la batterie. Point mort, embrayage relâché. Démarrez et laissez tourner au ralenti.</li>
+<li>L'arbre primaire tourne alors à l'intérieur du pignon de 5e, qui reste immobile : côté sortie, seules les aiguilles travaillent.</li>
+<li>Stéthoscope sur le carter droit, au plus près du pignon de 5e. Comparez levier relâché et levier tiré.</li>
+<li>Laissez chauffer 10 min : l'huile chaude servira à la vidange de l'étape 9.</li>
+</ol>
+<div class="expect">
+  <div class="ok"><b>Bruit qui disparaît en 5e (7A), grondement près du pignon en 7B</b>Les <b>aiguilles du pignon de 5e</b> (35051-89A) sont les premières suspectes.</div>
+  <div class="ko"><b>Bruit identique en 5e (7A), rien de net en 7B</b>Le <b>roulement de sortie</b> (8964) ou le <b>roulement d'arbre secondaire</b> (8966, carter droit) sont les premiers suspects.</div>
+</div>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Ce test ne permet pas d'éviter l'ouverture : aiguilles, roulement de sortie et roulement d'arbre secondaire ne se changent que carters ouverts. Il sert à savoir quoi regarder en premier et quoi commander.</li>
+<li>En 7A, si vous sentez la compression, l'embrayage colle : le moteur est entraîné et le test est faussé.</li>
+<li>En 7B, le pignon de 5e peut se mettre à tourner seul par entraînement de l'huile. Mains, gants, chiffons et cordon du stéthoscope loin du pignon. Coupez le moteur avant de toucher quoi que ce soit.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 8</span><h3>Jeu sur le pignon de 5e nu</h3><span class="dur">≈ 10 min</span></header>
+<div class="phase-body">
+<p>Moteur coupé, batterie débranchée. Refaites la mesure de l'étape 3 directement sur le pignon de 5e : palpeur sur son épaulement, poussée radiale puis axiale à la main. Cette mesure est plus fiable, parce que les cannelures n'interviennent plus.</p>
 <div class="expect">
   <div class="ok"><b>Normal</b>Aucun jeu perceptible, quelques centièmes au plus au comparateur.</div>
   <div class="ko"><b>Anormal</b>Jeu radial ou axial perceptible. Le roulement de sortie de boîte, ou les aiguilles du pignon de 5e, sont usés.</div>
@@ -684,29 +718,34 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 </article>
 
 <article class="phase">
-<header><span class="ph">ÉTAPE 8</span><h3>Vidange du primaire et lecture de l'aimant</h3><span class="dur">≈ 20 min</span></header>
+<header><span class="ph">ÉTAPE 9</span><h3>Vidange à chaud et lecture de l'aimant</h3><span class="dur">≈ 20 min</span></header>
 <div class="phase-body">
-<p>Sur le XB, le primaire et la boîte partagent la même huile. Vidangez dans un bac propre, puis déposez le bouchon magnétique sur un papier blanc. Filtrez une partie de l'huile à travers un papier absorbant.</p>
+<p>Sur le XB, le primaire et la boîte partagent la même huile. Le manuel la vidange <b>chaude</b> (§1.9) : les débris restent en suspension au lieu de rester au fond.</p>
+<ol class="steps">
+<li>Moteur chaud (étape 7B), coupé. Moto sur la <b>béquille latérale</b> : la boîte se vide dans le primaire. Vidangez dans un bac propre.</li>
+<li>Redressez la moto, droite et de niveau, pour vider le compartiment d'embrayage.</li>
+<li>Déposez le bouchon magnétique sur un papier blanc. Filtrez une partie de l'huile à travers un papier absorbant.</li>
+</ol>
 <div class="expect">
   <div class="ok"><b>Normal</b>Fine pâte grise sur l'aimant, comme un léger duvet. Huile sombre mais homogène.</div>
   <div class="ko"><b>Anormal</b>Paillettes brillantes, éclats visibles à l'œil, grains qui crissent entre les doigts, huile grise métallisée.</div>
 </div>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
-<li>Gardez l'aimant dans un sachet et photographiez-le : il servira de référence pour l'étape 9.</li>
+<li>Gardez l'aimant dans un sachet et photographiez-le : il servira de référence pour l'étape 10.</li>
 <li>Joint torique neuf sur le bouchon (réf. 11105). Loctite 565. Couple : <span class="torque">19–40,7 Nm</span>.</li>
 </ul></div>
 </div>
 </article>
 
 <article class="phase">
-<header><span class="ph">ÉTAPE 9</span><h3>Si tout est normal : remonter et contrôler de nouveau</h3><span class="dur">≈ 1 h + 500 km</span></header>
+<header><span class="ph">ÉTAPE 10</span><h3>Si tout est normal : remonter et contrôler de nouveau</h3><span class="dur">≈ 1 h + 500 km</span></header>
 <div class="phase-body">
 <p>Cas des résultats rassurants : bruit présent sans poulie, mais faible et régulier, sans jeu, aimant propre.</p>
 <ol class="steps">
-<li>Remplacez le joint spi, le joint torique d'entretoise et l'entretoise si elle est marquée (option A). C'est une opération peu coûteuse et elle supprime un doute.</li>
-<li>Remontez la poulie avec un écrou, une plaque et des vis neufs : <span class="torque">67,8 Nm + 30 à 40°</span>, 45° au maximum. Vis de plaque : <span class="torque">10,2–12,4 Nm</span>.</li>
-<li>Faites le plein d'huile neuve, remontez la courroie et faites un essai routier.</li>
-<li>Après 500 km : vidangez, lisez l'aimant et comparez-le avec la photo de l'étape 8. Refaites les étapes 1 et 3, courroie déposée.</li>
+<li>Si le joint spi suinte ou si sa lèvre est abîmée, remplacez-le (option A). C'est une opération peu coûteuse et elle supprime un doute.</li>
+<li>Engagez la courroie sur la poulie, puis montez l'ensemble sur le pignon de 5e (§5.17). Écrou, plaque et vis neufs : <span class="torque">67,8 Nm + 30 à 40°</span>, 45° au maximum. Vis de plaque : <span class="torque">10,2–12,4 Nm</span>.</li>
+<li>Faites le plein d'huile neuve et un essai routier.</li>
+<li>Après 500 km : vidangez à chaud, lisez l'aimant et comparez-le avec la photo de l'étape 9. Refaites les étapes 1 et 3, courroie déposée.</li>
 </ol>
 <div class="expect">
   <div class="ok"><b>Situation stable</b>Aimant propre, pas de jeu, bruit inchangé. Le roulement n'est pas en cause. Surveillance à chaque vidange.</div>
@@ -719,12 +758,13 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <div class="tbl"><table>
 <thead><tr><th>Constats</th><th>Conclusion</th><th>Suite</th></tr></thead>
 <tbody>
-<tr><td>Bruit disparu sans poulie (étape 6), entretoise ou joint marqués</td><td>Frottement du joint spi ou entretoise usée</td><td><span class="tag hi">Option A</span> joint spi, entretoise, joint torique, moteur en place</td></tr>
-<tr><td>Écrou desserré ou cannelures de la poulie matées, pignon de 5e intact</td><td>Poulie qui bouge sur ses cannelures</td><td><span class="tag hi">Option A</span> plus poulie, écrou, plaque et vis neufs</td></tr>
+<tr><td>Bruit disparu sans poulie (étape 6), écrou desserré ou cannelures de la poulie matées, pignon de 5e intact</td><td>Poulie qui bouge sur ses cannelures</td><td><span class="tag hi">Moteur en place</span> poulie, écrou, plaque et vis neufs</td></tr>
+<tr><td>Frottement continu sans crantage ni jeu, joint qui suinte ou lèvre abîmée, aimant propre</td><td>Joint spi de carter</td><td><span class="tag hi">Option A</span> joint spi seul, moteur en place</td></tr>
 <tr><td>Cannelures du pignon de 5e matées</td><td>Pignon de 5e à remplacer</td><td><span class="tag chk">Option B</span></td></tr>
-<tr><td>Bruit persistant sans poulie, avec crantage, jeu ou paillettes</td><td>Roulement de sortie de boîte ou aiguilles du pignon de 5e usés</td><td><span class="tag chk">Option B</span></td></tr>
-<tr><td>Bruit persistant sans poulie, faible et régulier, sans jeu, aimant propre</td><td>Bruit de denture normal</td><td><span class="tag mid">Surveillance</span> étape 9, contrôle à 500 km</td></tr>
-<tr><td>Résultats contradictoires (par exemple pas de jeu, mais aimant chargé)</td><td>Doute</td><td><span class="tag mid">Étape 9</span> : contrôler l'évolution à 500 km avant de décider</td></tr>
+<tr><td>Bruit qui disparaît en 5e (7A), avec jeu, crantage ou paillettes</td><td>Aiguilles du pignon de 5e usées</td><td><span class="tag chk">Option B</span> aiguilles 35051-89A ; le roulement 8964 est changé de toute façon</td></tr>
+<tr><td>Bruit identique en 5e (7A), avec jeu, crantage ou paillettes</td><td>Roulement de sortie, ou roulement d'arbre secondaire</td><td><span class="tag chk">Option B</span> roulement 8964 ; contrôler aussi le roulement 8966</td></tr>
+<tr><td>Bruit faible et régulier, sans jeu, aimant propre</td><td>Bruit de denture normal</td><td><span class="tag mid">Surveillance</span> étape 10, contrôle à 500 km</td></tr>
+<tr><td>Résultats contradictoires (par exemple pas de jeu, mais aimant chargé)</td><td>Doute</td><td><span class="tag mid">Étape 10</span> : contrôler l'évolution à 500 km avant de décider</td></tr>
 </tbody></table></div>
 
 <h3 id="releve">Relevé des constats</h3>
@@ -736,11 +776,12 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <tr><td class="mono">2</td><td>Zone où le bruit est le plus fort</td><td>Bruit diffus</td><td><input id="r2" type="text" aria-label="Constat étape 2"></td></tr>
 <tr><td class="mono">3</td><td>Jeu radial / axial, poulie en place</td><td>≈ 0 / ≈ 0</td><td><input id="r3" type="text" aria-label="Constat étape 3"></td></tr>
 <tr><td class="mono">4</td><td>Serrage de l'écrou, plaque et vis</td><td>Très serré, plaque en place</td><td><input id="r4" type="text" aria-label="Constat étape 4"></td></tr>
-<tr><td class="mono">5</td><td>Entretoise, joint spi, cannelures</td><td>Lisses, souples, nettes</td><td><input id="r5" type="text" aria-label="Constat étape 5"></td></tr>
-<tr><td class="mono">6</td><td>Bruit sur le pignon de 5e nu</td><td>—</td><td><input id="r6" type="text" aria-label="Constat étape 6"></td></tr>
-<tr><td class="mono">7</td><td>Jeu radial / axial, pignon nu</td><td>≈ 0 / ≈ 0</td><td><input id="r7" type="text" aria-label="Constat étape 7"></td></tr>
-<tr><td class="mono">8</td><td>Aimant et huile</td><td>Fine pâte grise</td><td><input id="r8" type="text" aria-label="Constat étape 8"></td></tr>
-<tr><td class="mono">→</td><td><b>Conclusion</b></td><td>Option A, option B ou surveillance</td><td><input id="r9" type="text" aria-label="Conclusion"></td></tr>
+<tr><td class="mono">5</td><td>Joint spi, portée, cannelures</td><td>Souple, lisse, nettes</td><td><input id="r5" type="text" aria-label="Constat étape 5"></td></tr>
+<tr><td class="mono">6</td><td>Bruit sur le pignon de 5e nu, point mort</td><td>—</td><td><input id="r6" type="text" aria-label="Constat étape 6"></td></tr>
+<tr><td class="mono">7</td><td>Bruit en 5e (7A) et au ralenti (7B)</td><td>—</td><td><input id="r10" type="text" aria-label="Constat étape 7"></td></tr>
+<tr><td class="mono">8</td><td>Jeu radial / axial, pignon nu</td><td>≈ 0 / ≈ 0</td><td><input id="r7" type="text" aria-label="Constat étape 8"></td></tr>
+<tr><td class="mono">9</td><td>Aimant et huile</td><td>Fine pâte grise</td><td><input id="r8" type="text" aria-label="Constat étape 9"></td></tr>
+<tr><td class="mono">→</td><td><b>Conclusion</b></td><td>Poulie, option A, option B ou surveillance</td><td><input id="r9" type="text" aria-label="Conclusion"></td></tr>
 </tbody></table></div>
 
 </section>
@@ -756,21 +797,21 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <h3>Phases</h3>
 <ol class="phase-list"><li><a href="#ph0"><span class="n">0</span><span class="t">Préparation</span><span class="count" data-phase="0"></span></a></li><li><a href="#ph1"><span class="n">1</span><span class="t">Sécurité, vidanges</span><span class="count" data-phase="1"></span></a></li><li><a href="#ph2"><span class="n">2</span><span class="t">Poulie avant</span><span class="count" data-phase="2"></span></a></li><li><a href="#ph3"><span class="n">3</span><span class="t">Dépose moteur</span><span class="count" data-phase="3"></span></a></li><li><a href="#ph4"><span class="n">4</span><span class="t">Démontage moteur</span><span class="count" data-phase="4"></span></a></li><li><a href="#ph5"><span class="n">5</span><span class="t">Ouverture des carters</span><span class="count" data-phase="5"></span></a></li><li><a href="#ph6"><span class="n">6</span><span class="t">Roulement de sortie</span><span class="count" data-phase="6"></span></a></li><li><a href="#ph7"><span class="n">7</span><span class="t">Boîte, fermeture carters</span><span class="count" data-phase="7"></span></a></li><li><a href="#ph8"><span class="n">8</span><span class="t">Remontage moteur</span><span class="count" data-phase="8"></span></a></li><li><a href="#ph9"><span class="n">9</span><span class="t">Repose moteur</span><span class="count" data-phase="9"></span></a></li><li><a href="#ph10"><span class="n">10</span><span class="t">Finitions, essai</span><span class="count" data-phase="10"></span></a></li></ol>
 <h3 id="optA">Option A : remplacement du joint spi seul, moteur en place</h3>
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=443" target="_blank" rel="noopener">§5.12 · Pose du joint spi</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=455" target="_blank" rel="noopener">§5.17 · Poulie avant</a></p>
 <div class="callout danger">
   <p class="ttl">Hors manuel : décision du mécanicien</p>
   <p>Le manuel ne décrit <b>aucune procédure moteur en place</b> : il ne dépose le joint spi de carter qu'une fois les carters ouverts (§5.9 : « Servicing of transmission components requires removing the engine and disassembling the crankcase »). En revanche, il pose le joint neuf <b>par l'extérieur, pignon de 5e en place</b>, avec le kit HD-47856 (§5.12, p. 5-45). L'option A est donc mécaniquement possible, mais l'extraction du vieux joint sans outil dédié est sous la responsabilité du mécanicien.</p>
 </div>
 <ol class="steps">
 <li>Réalisez les phases 1 (sans vidange moteur) et 2.</li>
-<li>Déposez l'entretoise de sortie et son joint torique.</li>
 <li>Extrayez le joint spi avec un extracteur de joints, sans toucher l'alésage ni le pignon de 5e. Récupérez l'huile qui s'écoule.</li>
 <li>Montez le pilote HD-47856-2 sur la bague intérieure du roulement. Huilez les lèvres du joint neuf au Formula+ et présentez-le d'équerre.</li>
 <li>Vissez l'adaptateur HD-47856-4 à la main, <b>sans le serrer</b>. Il a un pas à gauche.</li>
 <li>Montez l'installeur HD-47856-1 et l'écrou HD-47856-5. Tenez l'adaptateur et serrez l'écrou avec la clé crowfoot HD-47856-7 jusqu'à ce que la face du joint affleure le bord de l'alésage. Un retrait de <span class="torque">0,76 mm</span> au plus est admis.</li>
-<li>Remontez l'entretoise (neuve si la portée est marquée) et le joint torique 11113 neuf, puis réalisez la phase 10 (poulie, courroie, niveau du primaire).</li>
+<li>Remontez la poulie avec sa courroie, puis réalisez la phase 10 (serrage, niveau du primaire).</li>
 </ol>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
-<li>Une entretoise rayée détruit un joint neuf en quelques centaines de kilomètres. Remplacez-la au moindre doute.</li>
+<li>La lèvre du joint frotte sur la bague intérieure du roulement. Si cette portée est rayée ou creusée, un joint neuf fuit vite : c'est le roulement qu'il faut changer (option B).</li>
 <li>Pendant l'extraction, l'alésage ne doit pas être rayé. Une rayure dans l'alésage provoque une fuite permanente.</li>
 <li>Si la fuite revient vite, l'origine est ailleurs : le joint en bout de pignon de 5e ou le roulement. Passez à l'option B.</li>
 </ul></div>
@@ -824,7 +865,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <tr><td>Écrous de collecteur</td><td class="mono">8,1–10,8 Nm</td><td>Cylindre avant d'abord</td><td class="mono">3-27</td></tr>
 <tr><td>Support arrière de silencieux</td><td class="mono">43,4–48,8 Nm</td><td>Loctite 271</td><td class="mono">3-29</td></tr>
 <tr><td>Colliers P des durites d'huile</td><td class="mono">4,5–5,6 Nm</td><td></td><td class="mono">3-30</td></tr>
-<tr><td>Bobine d'allumage</td><td class="mono">13,6–16,3 Nm</td><td></td><td class="mono">3-29</td></tr>
+<tr><td>Bobine d'allumage</td><td class="mono">13,6–16,3 Nm</td><td></td><td class="mono">3-32</td></tr>
 </tbody></table></div>
 
 </section>
@@ -885,7 +926,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <li><label><input type="checkbox" id="p2">Circlip d'arrêt du roulement<span class="ref">11161</span></label></li>
 <li><label><input type="checkbox" id="p3">Joint spi de carter, sortie de boîte<span class="ref">12074</span></label></li>
 <li><label><input type="checkbox" id="p4">Joint en bout de pignon de 5e<span class="ref">12030</span></label></li>
-<li><label><input type="checkbox" id="p5">Joint torique du pignon de 5e, sous l'entretoise<span class="ref">11113</span></label></li>
+<li><label><input type="checkbox" id="p5">Joint torique du pignon de 5e<span class="ref">11113</span></label></li>
 <li><label><input type="checkbox" id="p7">Joint de carter primaire<span class="ref">25378-02B</span></label></li>
 <li><label><input type="checkbox" id="p8">Joint du couvercle d'embrayage<span class="ref">25377-03A</span></label></li>
 <li><label><input type="checkbox" id="p9">Joint du couvercle d'inspection<span class="ref">34819-03A</span></label></li>
@@ -899,7 +940,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <li><label><input type="checkbox" id="p13">Écrou de poulie<span class="ref">35211-91B</span></label></li>
 <li><label><input type="checkbox" id="p14">Plaque de blocage<span class="ref">40251-92A</span></label></li>
 <li><label><input type="checkbox" id="p15">Vis de plaque de blocage (×2)<span class="ref">3594</span></label></li>
-<li><label><input type="checkbox" id="p16">Entretoise de sortie<span class="ref">40254-02</span></label></li>
+<li><label><input type="checkbox" id="p16">Roulement à aiguilles fermé d'arbre secondaire, si usé<span class="ref">8966</span></label></li>
 <li><label><input type="checkbox" id="p17">Roulements à aiguilles du pignon de 5e (×2)<span class="ref">35051-89A</span></label></li>
 <li><label><input type="checkbox" id="p18">Joint spi de l'axe de sélection<span class="ref">voir Shifter</span></label></li>
 <li><label><input type="checkbox" id="p19">Roue du galet tendeur, si elle accroche<span class="ref">voir Belts &amp; Sprockets</span></label></li>
@@ -958,9 +999,10 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 0</span><h3>Préparation</h3><span class="dur">≈ 1 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=438" target="_blank" rel="noopener">§5.12 · Pignon de 5e, roulement</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=399" target="_blank" rel="noopener">§5.1 · Couples</a></p>
 <ol class="steps">
 <li>Confirmez le diagnostic avec le chapitre 4 (analyse du bruit). Relevez le VIN et le numéro moteur.</li>
-<li>Commandez <b>toutes</b> les pièces de la <a href="#pieces">liste</a> avant de démonter : roulement 8964, circlip 11161, joints 12074 et 12030, joint torique 11113, aiguilles 35051-89A, joints du haut moteur et des carters, vis neuves de l'isolateur arrière.</li>
+<li>Commandez <b>toutes</b> les pièces de la <a href="#pieces">liste</a> avant de démonter : roulement 8964, circlip 11161, joints 12074 et 12030, joint torique 11113, aiguilles 35051-89A, roulement d'arbre secondaire 8966 si l'analyse le désigne, joints du haut moteur et des carters, vis neuves de l'isolateur arrière.</li>
 <li>Réunissez l'outillage spécial (<a href="#outils">liste</a>). Les kits HD-35316, B-45847 et HD-47856 sont indispensables, ainsi que l'extracteur et l'outillage de pose de la boîte (B-43895-1, B-46285, B-43985-3/-4).</li>
 <li>Préparez le poste : pont avec étau de roue, palan pour soutenir le cadre, cric ciseaux large, support moteur, bacs étiquetés, sachets zip, appareil photo.</li>
 </ol>
@@ -980,12 +1022,13 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 1</span><h3>Mise en sécurité et vidanges</h3><span class="dur">≈ 1 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=49" target="_blank" rel="noopener">§1.9 · Huile primaire et boîte</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=268" target="_blank" rel="noopener">§3.5 · Dépose moteur</a></p>
 <ol class="steps">
-<li>Moto sur pont, <b>roue arrière bloquée dans l'étau</b> (§3.5).</li>
+<li>Faites chauffer le moteur (10 min de ralenti au point mort), puis coupez-le. Si la vidange a déjà été faite pendant l'analyse (étape 9), passez à l'étape 3.</li>
+<li><b>Moteur chaud, moto sur la béquille latérale</b> : vidangez le carter primaire et la boîte (bain commun) par le bouchon magnétique (§1.9). Redressez ensuite la moto pour vider le compartiment d'embrayage. Videz aussi le réservoir d'huile moteur, dans le bras oscillant. <b>Gardez l'aimant</b> et notez ce que vous voyez.</li>
 <li>Purgez les durites d'essence : débranchez la pompe à essence et faites tourner le moteur jusqu'à ce qu'il cale.</li>
+<li>Moto sur pont, <b>roue arrière bloquée dans l'étau</b> (§3.5).</li>
 <li>Déposez la selle. <b>Débranchez la batterie, câble négatif (−) en premier.</b></li>
-<li>Vidangez le réservoir d'huile moteur, situé dans le bras oscillant.</li>
-<li>Vidangez le carter primaire et la boîte (bain commun) par le bouchon magnétique. <b>Gardez l'aimant</b> et notez ce que vous voyez.</li>
 </ol>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
 <li>Le cadre contient le carburant : pas de flamme, d'étincelle ni de meulage à proximité.</li>
@@ -1002,6 +1045,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 2</span><h3>Dépose de la courroie et de la poulie avant (côté droit)</h3><span class="dur">≈ 1 h 30</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=455" target="_blank" rel="noopener">§5.17 · Poulie avant</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=421" target="_blank" rel="noopener">§5.7 · Courroie, galet</a></p>
 <p class="hint">Déjà fait en partie sur cette moto : la courroie est déposée.</p>
 <ol class="steps">
 <li>Desserrez la vis de pincement de l'axe arrière, puis dévissez l'axe d'environ <b>15 tours</b>.</li>
@@ -1009,7 +1053,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <li>Passez la 1re. Déposez les 2 vis CHC et la plaque de blocage.</li>
 <li>Repassez au point mort. Montez l'outil de maintien B-43982 avec l'entretoise et la vis de B-45659.</li>
 <li>Desserrez l'écrou avec la clé HD-94660-37B ou HD-46288. <b>Pas à gauche : on desserre dans le sens des aiguilles d'une montre.</b></li>
-<li>Déposez la courroie avec tous les garde-courroie, puis la poulie et l'entretoise de sortie.</li>
+<li>Dégagez la courroie de la poulie avec ses garde-courroie, puis déposez la poulie. Elle est montée directement sur le pignon de 5e : il n'y a pas d'entretoise derrière.</li>
 </ol>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
 <li><b>Écrou à pas à gauche.</b> Forcé dans le mauvais sens, il arrache le filetage du pignon de 5e.</li>
@@ -1027,6 +1071,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 3</span><h3>Dépose du moteur</h3><span class="dur">≈ 4 à 6 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=268" target="_blank" rel="noopener">§3.5 · Dépose moteur</a></p>
 <p>Manuel §3.5 « Engine removal ». Le moteur sort <b>par la droite</b>.</p>
 <ol class="steps">
 <li>Déposez le capot d'admission, le filtre à air, les deux écopes et le sabot. Le faisceau alternateur/régulateur est tenu par 3 colliers sous l'écope gauche.</li>
@@ -1043,6 +1088,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <li>Coupez les colliers du reniflard de boîte (sous l'arrière gauche du capot d'admission sur Lightning) et laissez-le sur le moteur.</li>
 <li>Descendez le cric et sortez le moteur par la droite. Posez-le sur le support HD-42310, HD-43646 ou HD-43682.</li>
 <li>Pour garder un châssis roulant, glissez une cale en bois entre l'isolateur et le bras oscillant et serrez une sangle à cliquet.</li>
+<li>Moteur sur support, déposez selon les besoins (§3.5, étape 40) : l'ensemble sélecteur (§5.3), le support de biellette centrale, l'<b>insert fileté</b> de la vis de pincement du pivot, les <b>bagues aluminium</b> du support d'échappement avant (2 pièces) et le <b>guide-fil</b> situé sous le cache-pignon. Rangez-les ensemble : ils se remontent en phase 9.</li>
 </ol>
 <div class="crit"><p class="ttl">Points critiques</p><ul>
 <li><b>Le moteur porte le cadre et le bras oscillant</b> (l'axe de pivot traverse le moteur). Sans palan, le cadre s'affaisse dès que le boulon de l'isolateur arrière est retiré.</li>
@@ -1061,6 +1107,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 4</span><h3>Démontage du moteur sur support</h3><span class="dur">≈ 3 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=402" target="_blank" rel="noopener">§5.3 · Carter primaire</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=408" target="_blank" rel="noopener">§5.5 · Embrayage</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=415" target="_blank" rel="noopener">§5.6 · Chaîne primaire</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=289" target="_blank" rel="noopener">§3.7 · Culasses</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=305" target="_blank" rel="noopener">§3.8 · Cylindres, pistons</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=332" target="_blank" rel="noopener">§3.17 · Distribution</a></p>
 <h4>Transmission primaire (côté gauche)</h4>
 <ol class="steps">
 <li>Déposez le couvercle d'inspection d'embrayage, puis le carter primaire et son joint.</li>
@@ -1092,6 +1139,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 5</span><h3>Ouverture des carters et sortie de la boîte</h3><span class="dur">≈ 3 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=426" target="_blank" rel="noopener">§5.9 · Ouverture des carters</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=429" target="_blank" rel="noopener">§5.10 · Démontage boîte</a></p>
 <p>Manuel §5.9 et §5.10.</p>
 <ol class="steps">
 <li><b>Boîte en 1re</b> : déposez la vis hexagonale de retenue de l'arbre secondaire.</li>
@@ -1120,11 +1168,12 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph" style="color:var(--crit)">PHASE 6</span><h3>Remplacement du roulement de sortie de boîte (carter droit)</h3><span class="dur">≈ 2 à 3 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=438" target="_blank" rel="noopener">§5.12 · Pignon de 5e, roulement</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=445" target="_blank" rel="noopener">§5.13 · Roulements carter droit</a></p>
 <p>Manuel §5.12, p. 5-40 à 5-46. Repères de la vue éclatée officielle « Transmission Gears » entre parenthèses.</p>
 <h4>Dépose</h4>
 <ol class="steps">
 <li>Par l'intérieur du carter, chassez et jetez le joint (13, réf. 12030) en bout du pignon de 5e.</li>
-<li>Posez la plaque B-45847 côté intérieur du carter droit, ses goupilles dans les trous de vis du plan de joint. Passez le boulon HD-35316-4A à travers la plaque et le pignon. Côté extérieur : rondelle HD-35316-7, cuvette HD-35316-11, rondelle plate, écrou.</li>
+<li>Posez la plaque B-45847 côté intérieur du carter droit, ses goupilles dans les trous de vis du plan de joint. Passez le boulon HD-35316-4A à travers la plaque et le pignon. Côté extérieur : rondelle HD-35316-7, roulement de poussée (nice bearing), rondelle plate, écrou. La cuvette HD-35316-11 ne sert qu'ensuite, pour le roulement.</li>
 <li>Serrez l'écrou pour chasser le pignon de 5e (20) <b>vers l'intérieur</b>.</li>
 <li>Côté extérieur, déposez et jetez le joint spi de carter (14, réf. 12074), puis le circlip du roulement (12, réf. 11161).</li>
 <li>Chassez le roulement (6, réf. 8964) <b>vers l'extérieur</b> : poussoir HD-35316-9 côté intérieur, cuvette HD-35316-11 côté extérieur. <b>Tenez l'ensemble : tout tombe quand le roulement se libère.</b></li>
@@ -1134,6 +1183,7 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <ol class="steps">
 <li>Nettoyez l'alésage. Contrôlez la lèvre de butée (fissure, choc), l'ovalisation et les rayures.</li>
 <li>Contrôlez le pignon de 5e : dentures, crabots, cannelures de la poulie, filetage de l'écrou.</li>
+<li>Contrôlez le <b>roulement à aiguilles fermé de l'arbre secondaire</b> (8966) dans le carter droit : il tourne aussi quand on tourne la poulie. Au moindre point dur ou jeu, remplacez-le (§5.13).</li>
 <li>Posez 2 cages à aiguilles neuves avec HD-47855, qui vient en butée seul à la bonne profondeur : côté « INNER » <span class="torque">10,6 mm (0,418 in)</span> depuis la face des crabots, puis circlip neuf ; côté « OUTER » <span class="torque">7,2 mm (0,285 in)</span> depuis l'extrémité du pignon.</li>
 </ol>
 <h4>Repose</h4>
@@ -1163,7 +1213,8 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 7</span><h3>Remontage de la boîte et fermeture des carters</h3><span class="dur">≈ 4 h</span></header>
 <div class="phase-body">
-<p>Manuel §5.15 et §5.16.</p>
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=436" target="_blank" rel="noopener">§5.11 · Remontage boîte</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=447" target="_blank" rel="noopener">§5.14 · Roulements carter gauche</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=449" target="_blank" rel="noopener">§5.15 · Pose de la boîte</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=453" target="_blank" rel="noopener">§5.16 · Arbre de sélection</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=336" target="_blank" rel="noopener">§3.18 · Carters moteur</a></p>
+<p>Manuel §5.11, §5.14, §5.15 et §5.16.</p>
 <ol class="steps">
 <li>Remontez les arbres avec des circlips et des cages fendues neufs. <b>Cette boîte ne demande aucun calage</b> : toutes les rondelles de butée ont la même référence.</li>
 <li>Pressez le carter gauche sur la boîte (support B-46285, guide B-43985-4, outil de pose B-43985-3), en gardant le carter bien à plat.</li>
@@ -1192,12 +1243,13 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 8</span><h3>Remontage du moteur sur support</h3><span class="dur">≈ 4 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=289" target="_blank" rel="noopener">§3.7 · Culasses</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=305" target="_blank" rel="noopener">§3.8 · Cylindres, pistons</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=332" target="_blank" rel="noopener">§3.17 · Distribution</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=415" target="_blank" rel="noopener">§5.6 · Chaîne primaire</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=408" target="_blank" rel="noopener">§5.5 · Embrayage</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=402" target="_blank" rel="noopener">§5.3 · Carter primaire</a></p>
 <ol class="steps">
 <li>Goujons de cylindre, si déposés : jusqu'à l'épaulement, puis <span class="torque">14–27 Nm (10–20 ft-lb)</span>.</li>
 <li>Remontez pistons, cylindres et culasses avec des joints neufs. Vis de culasse, dans l'ordre 1 → 4 : filets et dessous de tête huilés (20W50), <span class="torque">11–14 Nm</span> puis <span class="torque">18–20 Nm</span> ; desserrez tout ; recommencez à <span class="torque">11–14 Nm</span> puis <span class="torque">18–20 Nm</span> ; repère, puis <span class="torque">+90°</span>.</li>
 <li>Boîtes de culbuteurs inférieures : boulons 5/16 <span class="torque">24–30 Nm</span> en croix, vis 1/4 <span class="torque">15–17,5 Nm</span>. Couvercles supérieurs : <span class="torque">13,6–18,9 Nm</span>, joints neufs.</li>
 <li>Distribution : écrou d'arbre de pignon <span class="torque">26–29 Nm + 15–19°</span> (Loctite 271, outil HD-43984). Corps et couvercle de pompe à huile : <span class="torque">11,3–13,6 Nm</span> dans l'ordre du manuel, deux passes.</li>
-<li>Primaire : reposez d'un bloc pignon moteur, chaîne et cloche ; blocage HD-46283. Vis du pignon moteur (Loctite 271) <span class="torque">210–224 Nm (155–165 ft-lb)</span>. Écrou d'embrayage (pas à gauche, face « OUT » vers l'écrou) <span class="torque">94,9–108,5 Nm (70–80 ft-lb)</span>.</li>
+<li>Primaire : reposez d'un bloc pignon moteur, chaîne et cloche ; blocage HD-46283. Vis du pignon moteur (Loctite 271) <span class="torque">210–224 Nm (155–165 ft-lb)</span>. Écrou d'embrayage (pas à gauche, face « OUT » de la rondelle vers l'écrou) <span class="torque">94,9–108,5 Nm (70–80 ft-lb)</span>. Écrou neuf : frein-filet déjà appliqué, pas de Loctite. Écrou d'origine : 2 ou 3 gouttes de Loctite 271 sur le filetage de l'arbre.</li>
 <li>Reposez les disques, le plateau de pression et le circlip. Carter primaire avec joint neuf : <span class="torque">11,3–13,5 Nm</span>, dans l'ordre du manuel.</li>
 <li>Isolateur arrière : vis neuves, <b>vis arrière d'abord</b>, <span class="torque">33,9–36,6 Nm (25–27 ft-lb)</span>. Support de biellette centrale : <span class="torque">40,6–44,7 Nm</span>. Reposez le démarreur.</li>
 </ol>
@@ -1216,8 +1268,10 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 9</span><h3>Repose du moteur dans le cadre</h3><span class="dur">≈ 4 à 5 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=278" target="_blank" rel="noopener">§3.6 · Repose moteur</a></p>
 <p>Manuel §3.6.</p>
 <ol class="steps">
+<li>Sur le moteur, reposez ce qui a été déposé en phase 3 : ensemble sélecteur, support de biellette centrale, bagues aluminium du support d'échappement avant, guide-fil sous le cache-pignon. <b>Insert fileté du pivot</b> : vissez d'abord l'axe de pivot à la main dans le carter, posez l'insert à la Loctite 242 (bleu), puis retirez l'axe.</li>
 <li>Retirez sangle et cale, le cadre étant tenu au palan. Montez le moteur au cric jusqu'à l'alignement.</li>
 <li>Axe de pivot du bras oscillant (anti-seize) : <span class="torque">60–62 Nm (44–46 ft-lb)</span>. Vis de pincement du pivot (Loctite 271) : <span class="torque">23–25,8 Nm</span>.</li>
 <li>Passez le reniflard de boîte. Posez le boulon de l'isolateur arrière <b>sans serrer</b>.</li>
@@ -1246,11 +1300,12 @@ main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;m
 <article class="phase">
 <header><span class="ph">PHASE 10</span><h3>Poulie, courroie, pleins, contrôles et essai</h3><span class="dur">≈ 2 h</span></header>
 <div class="phase-body">
+<p class="manref"><span>Manuel :</span><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=455" target="_blank" rel="noopener">§5.17 · Poulie avant</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=421" target="_blank" rel="noopener">§5.7 · Courroie, galet</a><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=49" target="_blank" rel="noopener">§1.9 · Huile primaire et boîte</a></p>
 <ol class="steps">
-<li>Côté droit : entretoise de sortie, puis poulie. Point mort. Loctite 271 sur le filetage, face à collerette légèrement huilée (20W50), collerette côté poulie. Vissez dans le sens inverse des aiguilles d'une montre.</li>
+<li>Côté droit : engagez la courroie sur la poulie, puis montez l'ensemble sur le pignon de 5e (§5.17). Point mort. Loctite 271 sur le filetage, face à collerette légèrement huilée (20W50), collerette côté poulie. Vissez dans le sens inverse des aiguilles d'une montre.</li>
 <li>Serrez à <span class="torque">67,8 Nm (50 ft-lb)</span>, tracez un repère, puis ajoutez <span class="torque">30 à 40°</span>, <b>45° au maximum</b>.</li>
 <li>Plaque de blocage : 2 trous opposés en face des taraudages. Vis <span class="torque">10,2–12,4 Nm (90–110 in-lb)</span>.</li>
-<li>Courroie et garde-courroie. Galet tendeur : écrous du support <span class="torque">45–47 Nm</span>. Jambe de force <span class="torque">34–37 Nm</span>.</li>
+<li>Garde-courroie. Galet tendeur : écrous du support <span class="torque">45–47 Nm</span>. Jambe de force <span class="torque">34–37 Nm</span>.</li>
 <li>Axe arrière (anti-seize) : <span class="torque">31,2–36,6 Nm</span>, desserrez de 2 tours, puis <span class="torque">65–70,5 Nm</span>. Vis de pincement : <span class="torque">54–61 Nm</span>. Cache-pignon : <span class="torque">1,4–4 Nm</span>.</li>
 <li>Repose-pieds, sabot, filtre à huile neuf. Huile moteur : <b>2,4 l avec le filtre</b>.</li>
 <li>Bouchon de vidange primaire (joint torique 11105 neuf, Loctite 565) : <span class="torque">19–40,7 Nm</span>. Remplissez au Formula+, environ <b>0,95 l</b>.</li>

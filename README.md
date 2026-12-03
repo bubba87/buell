@@ -11,8 +11,8 @@ Dossier pour le mécanicien : diagnostic d'un bruit à la poulie avant, puis rem
 
 | Rubrique | Ce qu'on y trouve |
 |---|---|
-| Analyse du bruit | 9 contrôles avec le résultat attendu, pour conclure avant d'ouvrir le moteur |
-| Marche à suivre | 11 phases, étapes à cocher, points critiques, références du manuel |
+| Analyse du bruit | 10 contrôles avec le résultat attendu, pour conclure avant d'ouvrir le moteur |
+| Marche à suivre | 11 phases, étapes à cocher, points critiques, liens directs vers les pages du manuel |
 | Couples | Tableau des couples de serrage, avec recherche |
 | Pièces et outils | Listes à cocher, fiche d'intervention |
 | Vues éclatées | Schéma de la sortie de boîte et liens vers les vues officielles H-D |
