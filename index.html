@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c5c9c">
+<title>Dossier atelier XB12Ss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Mise en page : manuel d'atelier — sommaire fixe à gauche, fiches numérotées à droite, encadrés « points critiques » */
+:root{
+  --bg:#f2f4f6; --panel:#ffffff; --ink:#16202a; --muted:#56636f; --line:#cdd5dc;
+  --accent:#1c5c9c; --accent-soft:#e3edf7;
+  --crit:#a8480a; --crit-bg:#fdf1e6; --ok:#2c7a4b; --ok-bg:#e7f4ec; --warn:#8a6d00; --warn-bg:#fbf5dc;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --panel:#161d25; --ink:#e2e8ee; --muted:#9aa7b3; --line:#2b3642;
+  --accent:#6ea9e6; --accent-soft:#16283b;
+  --crit:#f0a060; --crit-bg:#2b1c10; --ok:#6cc995; --ok-bg:#12271b; --warn:#e3c35a; --warn-bg:#2a2410; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --panel:#161d25; --ink:#e2e8ee; --muted:#9aa7b3; --line:#2b3642;
+  --accent:#6ea9e6; --accent-soft:#16283b;
+  --crit:#f0a060; --crit-bg:#2b1c10; --ok:#6cc995; --ok-bg:#12271b; --warn:#e3c35a; --warn-bg:#2a2410; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--panel);padding:20px 18px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.02em;line-height:1.1;margin:0 0 4px}
+.brand-sub{font:12px/1.4 var(--f-mono);color:var(--muted);margin:0 0 18px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.toc li a{display:block;padding:6px 10px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.toc li a:hover{background:var(--accent-soft)}
+nav.toc li a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.toc .sub a{padding-left:24px;font-size:13px;color:var(--muted)}
+.tools{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{font:600 14px var(--f-body);padding:9px 12px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);margin:0}
+main{padding-block:28px 80px;padding-inline:clamp(16px,4vw,48px);min-width:0}
+.wrap{max-width:980px}
+header.cover{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1;margin:0 0 10px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:32px;line-height:1.1;margin:0 0 14px;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2 .num{font:500 15px var(--f-mono);color:var(--accent)}
+h3{font-family:var(--f-display);font-weight:600;font-size:23px;margin:26px 0 10px;text-wrap:balance}
+h4{font-size:15px;margin:16px 0 6px}
+p{max-width:72ch;margin:0 0 12px}
+section.chap{padding-top:34px;margin-top:34px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.lede{font-size:17px;color:var(--muted);max-width:68ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;font:13px var(--f-mono);color:var(--muted)}
+.meta-row b{color:var(--ink);font-weight:500}
+.tbl{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.mono,.mono{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.tag.hi{background:var(--ok-bg);color:var(--ok)}
+.tag.mid{background:var(--warn-bg);color:var(--warn)}
+.tag.chk{background:var(--crit-bg);color:var(--crit)}
+.callout{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--panel);padding:12px 16px;border-radius:4px;margin:14px 0}
+.callout.danger{border-left-color:var(--crit);background:var(--crit-bg)}
+.callout p:last-child{margin-bottom:0}
+.callout .ttl{font:700 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.danger .ttl{color:var(--crit)}
+figure{margin:16px 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.diag-box{overflow-x:auto}
+svg.diag{width:100%;min-width:640px;height:auto;display:block}
+.d-part{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6}
+.d-key{fill:var(--panel);stroke:var(--accent);stroke-width:2.2}
+.d-hot{fill:var(--crit-bg);stroke:var(--crit);stroke-width:2.4}
+.d-thin{fill:var(--bg)}
+.d-small{fill:var(--ink);stroke:none}
+.d-ball{fill:var(--panel);stroke:var(--crit);stroke-width:1.5}
+.d-case{stroke:var(--muted);stroke-width:1.4}
+.d-axis{stroke:var(--muted);stroke-width:1;stroke-dasharray:14 4 3 4}
+.d-wheel{fill:none;stroke:var(--ink);stroke-width:7}
+.d-strong{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.d-belt{stroke:var(--crit);stroke-width:3}
+.d-cap{font:600 12px var(--f-body);letter-spacing:.08em;fill:var(--muted)}
+.d-call line{stroke:var(--muted);stroke-width:1}
+.d-call circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.d-call text{font:600 13px var(--f-mono);fill:var(--ink);text-anchor:middle}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 20px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:13px}
+.flow span.hot{border-color:var(--crit);color:var(--crit);font-weight:600}
+.flow i{color:var(--muted);font-style:normal}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0 18px}
+.choice > div{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;min-width:0}
+.choice h4{margin-top:0;font-family:var(--f-display);font-size:20px;font-weight:600}
+.choice ul{margin:0;padding-left:18px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:4px;margin:18px 0;overflow:hidden}
+.phase > header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.phase > header h3{margin:0;font-size:22px}
+.phase > header .ph{font:600 13px var(--f-mono);color:var(--accent)}
+.phase > header .dur{margin-left:auto;font:12px var(--f-mono);color:var(--muted)}
+.phase-body{padding:6px 16px 14px}
+ol.steps{margin:8px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps > li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-bottom:1px dashed var(--line)}
+ol.steps > li:last-child{border-bottom:0}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);font:600 12px/23px var(--f-mono);text-align:center}
+.crit{margin:10px 0 4px;border:1px solid var(--crit);background:var(--crit-bg);border-radius:4px;padding:10px 14px}
+.crit .ttl{font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--crit);margin:0 0 4px}
+.crit ul{margin:0;padding-left:18px}
+.crit li{margin:3px 0}
+.torque{font-family:var(--f-mono);font-weight:500;background:var(--accent-soft);padding:0 5px;border-radius:3px;white-space:nowrap}
+ul.check{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:4px}
+ul.check li label{display:flex;gap:10px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);cursor:pointer}
+ul.check input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+ul.check .ref{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 24px}
+.cols > div{min-width:0}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px}
+.sheet label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sheet input,.sheet textarea{font:14px var(--f-body);padding:7px 9px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);width:100%}
+.sheet .full{grid-column:1/-1}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 20px;font-size:14px;margin:6px 0 0;padding:0;list-style:none}
+.legend b{display:inline-block;min-width:28px;font-family:var(--f-mono);color:var(--accent)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.annex-toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 16px;margin:12px 0 20px}
+.annex-toc h4{margin:6px 0 4px;font-family:var(--f-display);font-size:18px}
+.annex-toc ul{margin:0 0 8px;padding-left:16px;font-size:13px}
+.annex-group{border-bottom:2px solid var(--ink);padding-bottom:4px;margin-top:34px}
+.annex-sec{margin:18px 0 26px}
+.annex-sec > header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.annex-sec > header h4{font-family:var(--f-display);font-size:21px;font-weight:600;margin:0}
+.annex-sec > header .mono{color:var(--muted)}
+.annex-fig{background:#fff;padding:8px;text-align:center}
+.annex-fig img{max-width:100%;max-height:900px;height:auto}
+@media print{.annex-sec{break-before:page}.annex-fig img{max-height:170mm}.annex-sec .tbl{break-inside:auto}}
+.menu-btn{display:none}
+.tree{display:grid;gap:10px;margin:14px 0 20px}
+.tree .q{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.tree .q > div{min-width:0}
+.tree .q b.step{font:600 12px var(--f-mono);color:var(--accent);display:block}
+.tree .yes,.tree .no{font-size:14px;border-radius:3px;padding:6px 10px}
+.tree .yes{background:var(--ok-bg)}
+.tree .no{background:var(--crit-bg)}
+.tree .yes b,.tree .no b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.tree .yes b{color:var(--ok)} .tree .no b{color:var(--crit)}
+@media (max-width:640px){.tree .q{grid-template-columns:1fr}}
+.expect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 4px}
+.expect > div{border-radius:3px;padding:6px 10px;font-size:14px;min-width:0}
+.expect .ok{background:var(--ok-bg)} .expect .ko{background:var(--crit-bg)}
+.expect b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.expect .ok b{color:var(--ok)} .expect .ko b{color:var(--crit)}
+@media (max-width:640px){.expect{grid-template-columns:1fr}}
+.rec td input{font:13px var(--f-body);padding:5px 7px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);width:100%;min-width:140px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  nav.toc ol,nav.toc .tools{display:none}
+  nav.toc.open ol,nav.toc.open .tools{display:grid}
+  .menu-btn{display:inline-block;margin-top:6px}
+  .brand-sub{margin-bottom:6px}
+}
+
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#444;--line:#bbb;--accent:#1c5c9c;--accent-soft:#e8eff7;--crit:#9a3d00;--crit-bg:#fdf1e6;color-scheme:light}
+  body{font-size:11pt;background:#fff}
+  .layout{display:block}
+  nav.toc{display:none}
+  main{padding:0}
+  .wrap{max-width:none}
+  section.chap{break-before:page;border-top:0;margin-top:0;padding-top:0}
+  section.chap.keep{break-before:auto}
+  .phase,.crit,figure,.callout,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+  .noprint{display:none!important}
+  .tbl{overflow:visible}
+  svg.diag{min-width:0}
+  .print-only{display:block!important}
+}
+.print-only{display:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Shell mobile : barre du haut, vues plein écran, barre d'onglets en bas */
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar .back{font:600 15px var(--f-body);color:var(--accent);text-decoration:none;padding:6px 8px;margin-left:-8px;border-radius:4px}
+.topbar .back[hidden]{display:none}
+.topbar h1{font:700 20px/1.1 var(--f-display);margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .brand{font:12px var(--f-mono);color:var(--muted)}
+main{padding-block:18px 32px;padding-inline:16px;max-width:900px;margin:0 auto;min-width:0}
+.view h2{font-size:28px}
+.hero{padding:6px 0 14px;border-bottom:3px solid var(--ink);margin-bottom:16px}
+.hero h1{font-size:clamp(30px,8vw,46px)}
+.hero .meta{font:13px var(--f-mono);color:var(--muted);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:16px 0}
+.tile{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);min-height:72px}
+.tile:active{background:var(--accent-soft)}
+.tile .k{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:600 15px var(--f-mono)}
+.tile b{font:600 19px/1.15 var(--f-display)}
+.tile span:last-child{font-size:13px;color:var(--muted)}
+.tile.hot{border-color:var(--crit)}
+.tile.hot .k{border-color:var(--crit);color:var(--crit)}
+.dl{margin:18px 0 8px}
+.btn{display:inline-block;text-decoration:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;text-decoration:none;color:var(--muted);font:600 11px var(--f-body)}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:var(--accent)}
+.phase-list{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:6px}
+.phase-list a{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);min-height:52px}
+.phase-list .n{font:600 14px var(--f-mono);color:var(--accent);width:24px;text-align:right}
+.phase-list .t{flex:1;font-weight:600}
+.phase-list .count{font:12px var(--f-mono);color:var(--muted)}
+.phase-list .count.done{color:var(--ok)}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:2px 0 4px}
+.progress span{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.progress-label{font:12px var(--f-mono);color:var(--muted);margin:0 0 8px}
+.view ol.steps > li{cursor:pointer;padding-right:8px;-webkit-tap-highlight-color:transparent}
+.view ol.steps > li.done{color:var(--muted)}
+.view ol.steps > li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.prevnext{display:flex;justify-content:space-between;gap:10px;margin:18px 0 6px}
+.pn{flex:1;text-align:center;padding:12px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:600}
+.pn.next{background:var(--accent);color:var(--panel)}
+.search{width:100%;font:16px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);margin:4px 0 10px}
+.phase > header .dur{margin-left:0}
+@media (prefers-reduced-motion:reduce){.progress span{transition:none}}
+@media (min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);width:560px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" id="back" href="#accueil" hidden>‹ Accueil</a><h1 id="viewTitle">Dossier atelier</h1><span class="brand">XB12Ss</span></header>
+<main>
+<section class="view" id="accueil" data-title="Dossier atelier" data-tab="accueil">
+<div class="hero">
+  <p class="eyebrow">Dossier atelier · roulement de sortie de boîte</p>
+  <h1>Buell XB12Ss Lightning Long</h1>
+  <p class="meta">2009 · Europe · 1203 cm³ · VIN 5MZJX03R5936•••••</p>
+</div>
+<div class="callout danger">
+  <p class="ttl">À retenir</p>
+  <p>Changer le roulement de sortie de boîte impose de <b>sortir le moteur et d'ouvrir les carters</b>. Faites d'abord l'<a href="#analyse">analyse du bruit</a> : elle peut éviter ce chantier.</p>
+</div>
+<div class="tiles">
+  <a class="tile hot" href="#analyse"><span class="k">1</span><b>Analyse du bruit</b><span>9 étapes pour conclure avant de démonter</span></a>
+  <a class="tile" href="#procedure"><span class="k">2</span><b>Marche à suivre</b><span>11 phases, étapes à cocher</span></a>
+  <a class="tile" href="#couples"><span class="k">Nm</span><b>Couples de serrage</b><span>Recherche rapide</span></a>
+  <a class="tile" href="#kit"><span class="k">✓</span><b>Pièces et outils</b><span>Listes à cocher, fiche d'intervention</span></a>
+  <a class="tile" href="#vues"><span class="k">⊕</span><b>Vues éclatées</b><span>Liens officiels, schéma de la sortie de boîte</span></a>
+  <a class="tile" href="#diagnostic"><span class="k">?</span><b>Diagnostic</b><span>Joint ou roulement, sources de bruit</span></a>
+  <a class="tile" href="#moto"><span class="k">ID</span><b>Fiche moto</b><span>VIN, particularités 12Ss, documentation</span></a>
+  <a class="tile" href="#sources"><span class="k">§</span><b>Sources et limites</b><span>Manuel, catalogue, forums</span></a>
+</div>
+<p class="dl"><a class="btn" href="docs/Dossier-atelier-Buell-XB12Ss.pdf">Télécharger le dossier PDF</a></p>
+<p class="hint">Les cases cochées et la fiche d'intervention restent enregistrées sur cet appareil uniquement.</p>
+</section>
+
+<section class="view" id="moto" data-title="Fiche moto" data-tab="accueil" hidden>
+
+<h2><span class="num">01</span>Identification de la moto</h2>
+<p>Le VIN a été décodé avec les tables Buell publiées par Harley-Davidson. Le chiffre de contrôle (position 9) a été recalculé et il est correct. Avant toute commande de pièces, comparez le VIN avec la frappe du cadre (côté droit, près de la colonne de direction) et notez le numéro moteur (carter gauche, à l'avant).</p>
+<div class="tbl"><table>
+<thead><tr><th>Position</th><th>Valeur</th><th>Signification</th></tr></thead>
+<tbody>
+<tr><td class="mono">1–3</td><td class="mono">5MZ</td><td>Buell, véhicule destiné à l'export (hors USA)</td></tr>
+<tr><td class="mono">4–5</td><td class="mono">JX</td><td>Lightning Long</td></tr>
+<tr><td class="mono">6–7</td><td class="mono">03</td><td>Moteur 1203 cm³</td></tr>
+<tr><td class="mono">8</td><td class="mono">R</td><td>Marché Europe</td></tr>
+<tr><td class="mono">9</td><td class="mono">5</td><td>Chiffre de contrôle (vérifié)</td></tr>
+<tr><td class="mono">10</td><td class="mono">9</td><td>Millésime 2009</td></tr>
+<tr><td class="mono">11</td><td class="mono">3</td><td>Usine d'East Troy, Wisconsin</td></tr>
+<tr><td class="mono">12</td><td class="mono">6</td><td>Modèle XB12Ss</td></tr>
+<tr><td class="mono">13–17</td><td class="mono">•••••</td><td>Numéro de série</td></tr>
+</tbody></table></div>
+
+<h3>Particularités de la version Long (Ss) à respecter pour les pièces</h3>
+<ul>
+<li>Bras oscillant long (commun avec l'Ulysses), qui sert aussi de réservoir d'huile moteur.</li>
+<li>Courroie spécifique G0500.1AKE (la courroie des XB courts, G0500.1AAG, ne convient pas).</li>
+<li>Cadre spécifique, qui contient le carburant ; boucle arrière, selle et commande de frein arrière spécifiques.</li>
+<li>Communs avec les XB12S courts : fourche, amortisseur, phare, instruments, faisceau principal, échappement.</li>
+</ul>
+<p>Pour commander, utilisez toujours la section du catalogue H-D marquée « 12Ss », et non les pages génériques XB12S des sites de vente.</p>
+
+<h3>Documentation de référence</h3>
+<div class="tbl"><table>
+<thead><tr><th>Document</th><th>Référence</th><th>Statut</th></tr></thead>
+<tbody>
+<tr><td>Catalogue pièces 2009 XB (vues éclatées)</td><td class="mono">99574-09Y</td><td><span class="tag hi">Confirmé</span> consultable gratuitement en ligne</td></tr>
+<tr><td>Manuel atelier 2009 XB</td><td class="mono">99490-09Y</td><td><span class="tag hi">Confirmé</span> manuel atelier 2009</td></tr>
+<tr><td>Manuel de diagnostic électrique 2009 XB</td><td class="mono">99493-09Y</td><td><span class="tag mid">À vérifier</span></td></tr>
+<tr><td>Lubrifiant primaire / boîte</td><td class="mono">H-D Formula+ 99851-05</td><td>≈ 0,95 l, niveau au bas du ressort diaphragme (§1.9). Huile moteur : 2,4 l avec filtre</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section class="view" id="vues" data-title="Vues éclatées" data-tab="accueil" hidden>
+
+<h2><span class="num">02</span>Vues éclatées</h2>
+<p>Les vues éclatées officielles appartiennent à Harley-Davidson et ne peuvent pas être recopiées ici. Elles sont consultables gratuitement, section par section, sur le portail officiel H-D : chaque section propose une image interactive (vue éclatée numérotée) et un tableau des références.</p>
+<div class="callout">
+  <p class="ttl">Vues éclatées officielles, 2009 Buell XB (catalogue 99574-09Y)</p>
+  <p><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579" target="_blank" rel="noopener">serviceinfo.harley-davidson.com/sip/service/document/235579</a><br>
+  Dans chaque section : « View interactive image » pour la vue éclatée, « View interactive table » pour les références. Autres millésimes : <a href="https://serviceinfo.harley-davidson.com/sip/service/document/1138476404548659227" target="_blank" rel="noopener">catalogue 2010</a>, <a href="https://serviceinfo.harley-davidson.com/sip/service/document/235995" target="_blank" rel="noopener">catalogue Lightning 2008</a>.</p>
+</div>
+
+<h3 id="docs-officielles">Accès direct aux vues éclatées utiles pour l'intervention</h3>
+<div class="tbl"><table>
+<thead><tr><th>Section du catalogue 99574-09Y</th><th>Contenu</th><th>Lien</th></tr></thead>
+<tbody>
+<tr><td><b>Transmission Gears</b></td><td>Pignon de 5e, roulement de sortie, circlip, joints, arbres</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#TRANSMISSION_GEARS" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td><b>Belts &amp; Sprockets</b></td><td>Poulie avant, écrou, plaque de blocage, entretoise, courroie, galet</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#BELTS_SPROCKETS" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td>Primary Cover &amp; Chain Tensioner</td><td>Carter primaire, joints, tendeur de chaîne</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#PRIMARY_COVER_CHAIN_TENSIONER" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td>Clutch</td><td>Embrayage, cloche, disques, ressort diaphragme</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#CLUTCH" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td>Crankcase &amp; Gearcase</td><td>Carters, roulements de vilebrequin, joints de carter</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#CRANKCASE_GEARCASE" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td>Engine Mounts</td><td>Supports moteur, cales, biellettes</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#ENGINE_MOUNTS" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+<tr><td>Frame – 12Ss (1/2 et 2/2)</td><td>Cadre-réservoir spécifique Lightning Long</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#FRAME_12Ss" target="_blank" rel="noopener">1/2</a> · <a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#FRAME_12Ss_Cont" target="_blank" rel="noopener">2/2</a></td></tr>
+<tr><td>Swingarm – 12Ss</td><td>Bras oscillant long, réservoir d'huile</td><td><a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579#SWINGARM_12X" target="_blank" rel="noopener">Ouvrir</a></td></tr>
+</tbody></table></div>
+
+<h3 id="manuel">Manuel d'atelier</h3>
+<div class="tbl"><table>
+<thead><tr><th>Source</th><th>Usage</th><th>Lien</th></tr></thead>
+<tbody>
+
+<tr><td>Manuel atelier Buell XB 2009 (consultation en ligne)</td><td>Lecture page par page. Pages utiles : 399–400 (couples), 418–419 (primaire), 438–443 (pignon de 5e, roulement, joint spi), 455–456 (poulie avant)</td><td><a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=438" target="_blank" rel="noopener">ManualsLib 2009</a></td></tr>
+<tr><td>Manuel atelier Buell XB 2008 (consultation en ligne)</td><td>Pages 424–429 : procédure illustrée du roulement de sortie de boîte</td><td><a href="https://www.manualslib.com/manual/1074786/Buell-Xb-2008-Series.html?page=425" target="_blank" rel="noopener">ManualsLib 2008</a></td></tr>
+<tr><td>Manuel papier officiel 99490-09Y</td><td>Version de référence à avoir à l'atelier pour la dépose moteur et l'ouverture des carters</td><td>Concessionnaire H-D, ou occasion (eBay, Leboncoin), en vérifiant la référence et le millésime</td></tr>
+</tbody></table></div>
+<p class="hint">Les vues éclatées et le manuel sont des documents protégés de Harley-Davidson. Ce dossier renvoie vers les sources officielles ou publiques au lieu de les recopier.</p>
+
+<h3 id="carte">Carte des groupes</h3>
+<p>Repérez le groupe sur la silhouette, puis ouvrez la section du catalogue correspondante dans le tableau suivant.</p>
+<figure>
+<div class="diag-box">
+<svg class="diag" viewBox="0 0 900 400" role="img" aria-label="Carte des groupes de la moto, vue côté droit">
+  <circle cx="190" cy="300" r="78" class="d-wheel"/><circle cx="190" cy="300" r="22" class="d-part"/>
+  <circle cx="720" cy="300" r="78" class="d-wheel"/><circle cx="720" cy="300" r="22" class="d-part"/>
+  <line x1="720" y1="300" x2="650" y2="110" class="d-strong"/>
+  <path d="M640 120 L470 150 L330 200" class="d-strong" fill="none"/>
+  <path d="M470 150 L520 105 L640 105 Z" class="d-part"/>
+  <path d="M190 300 L420 262 L420 290 L195 318 Z" class="d-part"/>
+  <rect x="400" y="190" width="180" height="110" rx="6" class="d-key"/>
+  <path d="M440 190 L420 130 L470 125 L485 190 Z" class="d-part"/>
+  <path d="M510 190 L540 125 L585 135 L560 190 Z" class="d-part"/>
+  <line x1="430" y1="248" x2="190" y2="232" class="d-belt"/><line x1="430" y1="292" x2="190" y2="368" class="d-belt"/>
+  <circle cx="430" cy="270" r="22" class="d-hot"/>
+  <path d="M330 200 L210 175 L180 180" class="d-strong" fill="none"/>
+  <rect x="240" y="168" width="150" height="16" rx="6" class="d-part"/>
+  <rect x="440" y="318" width="150" height="34" rx="12" class="d-part"/>
+  <rect x="660" y="80" width="54" height="40" rx="10" class="d-part"/>
+  <g class="d-call">
+    <line x1="690" y1="55" x2="688" y2="80"/><circle cx="690" cy="40" r="15"/><text x="690" y="45">A</text>
+    <line x1="560" y1="95" x2="560" y2="110"/><circle cx="560" cy="80" r="15"/><text x="560" y="85">B</text>
+    <line x1="490" y1="113" x2="470" y2="140"/><circle cx="490" cy="98" r="15"/><text x="490" y="103">C</text>
+    <line x1="595" y1="245" x2="580" y2="245"/><circle cx="610" cy="245" r="15"/><text x="610" y="250">D</text>
+    <line x1="385" y1="242" x2="412" y2="258"/><circle cx="370" cy="236" r="15"/><text x="370" y="241">E</text>
+    <line x1="300" y1="265" x2="300" y2="278"/><circle cx="300" cy="250" r="15"/><text x="300" y="255">F</text>
+    <line x1="300" y1="155" x2="300" y2="168"/><circle cx="300" cy="140" r="15"/><text x="300" y="145">G</text>
+    <line x1="515" y1="363" x2="515" y2="352"/><circle cx="515" cy="378" r="15"/><text x="515" y="383">H</text>
+    <line x1="785" y1="205" x2="760" y2="225"/><circle cx="800" cy="200" r="15"/><text x="800" y="205">I</text>
+    <line x1="113" y1="228" x2="130" y2="250"/><circle cx="100" cy="220" r="15"/><text x="100" y="225">J</text>
+  </g>
+</svg>
+</div>
+<figcaption>Schéma de principe, sans échelle. La poulie avant (E, cerclée en orange) se trouve directement sur le pignon de 5e, à la sortie de boîte.</figcaption>
+<ul class="legend">
+<li><b>A</b> Tête de fourche, phare, instruments</li>
+<li><b>B</b> Cadre-réservoir (carburant), pompe à essence</li>
+<li><b>C</b> Haut moteur, boîte à air, injection</li>
+<li><b>D</b> Moteur : carters, distribution (droite), primaire (gauche)</li>
+<li><b>E</b> Sortie de boîte : pignon de 5e, roulement, poulie avant</li>
+<li><b>F</b> Bras oscillant long (réservoir d'huile), courroie</li>
+<li><b>G</b> Selle, boucle arrière, éclairage arrière</li>
+<li><b>H</b> Échappement</li>
+<li><b>I</b> Roue, frein et fourche avant</li>
+<li><b>J</b> Roue et frein arrière, amortisseur</li>
+</ul>
+</figure>
+
+<h3 id="catalogue">Index du catalogue 99574-09Y</h3>
+<p>Les sections sont listées dans l'ordre du catalogue en ligne, qui n'a pas de numéros de figure. Les codes de modèle (12Ss, 9SX…) indiquent la variante concernée.</p>
+<div class="tbl"><table>
+<thead><tr><th>Groupe</th><th>Sections du catalogue (vue éclatée + références)</th><th>Repère</th></tr></thead>
+<tbody>
+<tr><td><b>Moteur</b></td><td>Engine Assembly · Cylinder Head &amp; Valves · Rocker Arms, Covers &amp; Push Rods · Piston &amp; Flywheel Assembly · Crankcase &amp; Gearcase · Camshafts · Oil Pump</td><td class="mono">C, D</td></tr>
+<tr><td><b>Alimentation</b></td><td>Throttle Body · Air Cleaner · Fuel Tank &amp; Pump (1 à 3/3) · Evaporative Emissions · Emissions Components</td><td class="mono">B, C</td></tr>
+<tr><td><b>Transmission</b></td><td><b>Transmission Gears</b> · Shifter · Clutch · Primary Cover &amp; Chain Tensioner · <b>Belts &amp; Sprockets</b></td><td class="mono">D, E, F</td></tr>
+<tr><td><b>Allumage, charge</b></td><td>Alternator &amp; Regulator · Electronic Ignition · Starter Motor · Battery</td><td class="mono">D, G</td></tr>
+<tr><td><b>Partie-cycle</b></td><td>Frame – 12Ss (1/2 et 2/2) · Engine Mounts · Steering Head · Front Fork · Rear Shock · Swingarm – 12Ss · Oil Filter &amp; Lines</td><td class="mono">B, F, I, J</td></tr>
+<tr><td><b>Roues, freins</b></td><td>Front Wheel · Rear Wheel · Front Brake Control &amp; Caliper · Rear Brake Control &amp; Caliper – 12Ss</td><td class="mono">I, J</td></tr>
+<tr><td><b>Commandes</b></td><td>Handlebars &amp; Hand Controls – 12Ss · commandes au pied (section Shifter et frein arrière)</td><td class="mono">A, D</td></tr>
+<tr><td><b>Habillage</b></td><td>Rear Fender &amp; Belt Guards · Seat, Tail Section &amp; Trunk – 12Ss · Intake Cover, Front Fender &amp; Chin Fairing · Decals · Exhaust</td><td class="mono">G, H</td></tr>
+<tr><td><b>Électricité</b></td><td>Headlights, Horn &amp; Fan · Tail Lamp &amp; Turn Signals · Instrument Cluster · Main Wire Harness (1/2 et 2/2) · Switches, Sensors &amp; Connectors</td><td class="mono">A, G</td></tr>
+<tr><td><b>Annexes</b></td><td>Hardware List · New Parts List · Numerical Index · Common Service Parts · Loose Parts · Labels</td><td class="mono">—</td></tr>
+</tbody></table></div>
+<p>Pour cette intervention, ouvrez en priorité <b>Transmission Gears</b>, <b>Belts &amp; Sprockets</b>, <b>Primary Cover</b>, <b>Clutch</b>, <b>Crankcase &amp; Gearcase</b> et <b>Engine Mounts</b>.</p>
+
+<h3 id="sortie">Schéma de la sortie de boîte (carter droit)</h3>
+
+<p>Ce schéma de principe montre l'ordre des pièces sur l'axe de sortie. Il ne remplace pas la vue éclatée « Transmission Gears » du catalogue, qui fait foi pour les références.</p>
+<figure>
+<div class="diag-box">
+<svg class="diag" viewBox="0 0 900 350" role="img" aria-label="Vue éclatée schématique de la sortie de boîte">
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="d-case"/></pattern></defs>
+  <text x="20" y="22" class="d-cap">INTÉRIEUR CARTER (boîte)</text>
+  <text x="880" y="22" class="d-cap" text-anchor="end">EXTÉRIEUR (poulie, courroie)</text>
+  <line x1="20" y1="190" x2="880" y2="190" class="d-axis"/>
+  <rect x="30" y="178" width="240" height="24" class="d-part"/>
+  <rect x="270" y="182" width="120" height="16" class="d-part d-thin"/>
+  <rect x="120" y="120" width="36" height="140" class="d-key"/>
+  <rect x="156" y="160" width="120" height="60" class="d-key"/>
+  <rect x="170" y="170" width="20" height="40" class="d-small"/>
+  <rect x="240" y="170" width="20" height="40" class="d-small"/>
+  <rect x="330" y="70" width="34" height="80" fill="url(#hatch)" class="d-case"/>
+  <rect x="330" y="230" width="34" height="80" fill="url(#hatch)" class="d-case"/>
+  <rect x="408" y="138" width="30" height="104" class="d-hot"/>
+  <circle cx="423" cy="152" r="7" class="d-ball"/><circle cx="423" cy="228" r="7" class="d-ball"/>
+  <rect x="462" y="142" width="6" height="96" class="d-small"/>
+  <rect x="500" y="150" width="18" height="80" class="d-hot"/>
+  <rect x="548" y="168" width="52" height="44" class="d-part"/>
+  <rect x="620" y="174" width="8" height="32" rx="4" class="d-small"/>
+  <rect x="660" y="80" width="40" height="220" class="d-part"/>
+  <rect x="730" y="160" width="30" height="60" class="d-part"/>
+  <rect x="785" y="130" width="8" height="120" class="d-part"/>
+  <rect x="820" y="140" width="34" height="8" class="d-small"/><rect x="820" y="232" width="34" height="8" class="d-small"/>
+  <g class="d-call">
+    <line x1="60" y1="202" x2="60" y2="301"/><circle cx="60" cy="316" r="14"/><text x="60" y="321">1</text>
+    <line x1="138" y1="120" x2="138" y2="66"/><circle cx="138" cy="52" r="14"/><text x="138" y="57">2</text>
+    <line x1="200" y1="170" x2="212" y2="100"/><circle cx="214" cy="86" r="14"/><text x="214" y="91">3</text>
+    <line x1="347" y1="70" x2="347" y2="66"/><circle cx="347" cy="52" r="14"/><text x="347" y="57">4</text>
+    <line x1="423" y1="138" x2="423" y2="66"/><circle cx="423" cy="52" r="14"/><text x="423" y="57">5</text>
+    <line x1="465" y1="238" x2="465" y2="301"/><circle cx="465" cy="316" r="14"/><text x="465" y="321">6</text>
+    <line x1="509" y1="150" x2="509" y2="66"/><circle cx="509" cy="52" r="14"/><text x="509" y="57">7</text>
+    <line x1="574" y1="212" x2="574" y2="301"/><circle cx="574" cy="316" r="14"/><text x="574" y="321">8</text>
+    <line x1="624" y1="174" x2="624" y2="66"/><circle cx="624" cy="52" r="14"/><text x="624" y="57">9</text>
+    <line x1="680" y1="300" x2="680" y2="302"/><circle cx="680" cy="316" r="14"/><text x="680" y="321">10</text>
+    <line x1="745" y1="220" x2="745" y2="301"/><circle cx="745" cy="316" r="14"/><text x="745" y="321">11</text>
+    <line x1="789" y1="130" x2="789" y2="66"/><circle cx="789" cy="52" r="14"/><text x="789" y="57">12</text>
+    <line x1="837" y1="240" x2="837" y2="301"/><circle cx="837" cy="316" r="14"/><text x="837" y="321">13</text>
+  </g>
+</svg>
+</div>
+<figcaption>Schéma de principe, sans échelle. En orange : les pièces remplacées obligatoirement.</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>N°</th><th>Pièce</th><th>Référence H-D</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td class="mono">1</td><td>Arbre primaire de boîte (mainshaft)</td><td class="mono">—</td><td>Contrôler les portées des aiguilles</td></tr>
+<tr><td class="mono">2</td><td>Pignon de 5e, ou pignon de sortie (main drive gear)</td><td class="mono">35159-06</td><td>Contrôler dentures, crabots et cannelures</td></tr>
+<tr><td class="mono">3</td><td>Roulements à aiguilles dans le pignon de 5e (×2)</td><td class="mono">35051-89A</td><td>Remplacer s'ils sont marqués ou s'ils accrochent</td></tr>
+<tr><td class="mono">—</td><td>Joint en bout de pignon de 5e (côté intérieur, non dessiné)</td><td class="mono">12030</td><td>Neuf</td></tr>
+<tr><td class="mono">4</td><td>Carter gauche, alésage du roulement</td><td class="mono">—</td><td>Contrôler la lèvre de butée, l'ovalisation et les rayures</td></tr>
+<tr><td class="mono">5</td><td><b>Roulement de sortie de boîte</b> (main drive gear bearing)</td><td class="mono">8964</td><td><b>Neuf, obligatoire</b></td></tr>
+<tr><td class="mono">6</td><td>Circlip d'arrêt du roulement</td><td class="mono">11161</td><td>Neuf, chanfrein vers l'extérieur</td></tr>
+<tr><td class="mono">7</td><td>Joint spi de carter (sortie de boîte)</td><td class="mono">12074</td><td><b>Neuf, obligatoire</b></td></tr>
+<tr><td class="mono">8</td><td>Entretoise de sortie (portée du joint spi)</td><td class="mono">40254-02</td><td>Remplacer si la portée est rayée ou creusée</td></tr>
+<tr><td class="mono">9</td><td>Joint torique, sur le pignon de 5e sous l'entretoise</td><td class="mono">11113</td><td>Neuf</td></tr>
+<tr><td class="mono">10</td><td>Poulie avant, 27 dents</td><td class="mono">40288-95</td><td>Contrôler les dents et les cannelures</td></tr>
+<tr><td class="mono">11</td><td>Écrou de poulie, <b>pas à gauche</b></td><td class="mono">35211-91B</td><td>Neuf conseillé</td></tr>
+<tr><td class="mono">12</td><td>Plaque de blocage</td><td class="mono">40251-92A</td><td>Neuve conseillée</td></tr>
+<tr><td class="mono">13</td><td>Vis de plaque de blocage (×2)</td><td class="mono">3594</td><td>3 remontages au maximum, neuves conseillées</td></tr>
+</tbody></table></div>
+<p class="hint">Références confirmées sur la vue éclatée officielle « Transmission Gears » du catalogue 99574-09Y (repères 6, 11, 12, 13, 14, 17 et 20) et « Belts &amp; Sprockets ». La moto a 17 ans : demandez au concessionnaire si une référence a été remplacée par une nouvelle.</p>
+
+</section>
+
+<section class="view" id="diagnostic" data-title="Diagnostic" data-tab="accueil" hidden>
+
+<h2><span class="num">03</span>Diagnostic : joint ou roulement ?</h2>
+<p>Ces deux interventions n'ont pas du tout le même coût. Identifiez précisément la panne avant de commander les pièces et de bloquer l'atelier.</p>
+<div class="choice">
+  <div>
+    <h4>Fuite seule → Option A</h4>
+    <ul>
+      <li>Huile derrière la poulie avant, sur le cache-pignon ou sur la courroie.</li>
+      <li>Aucun jeu radial de la poulie, aucun bruit anormal.</li>
+      <li>Niveau du primaire stable ou en baisse lente.</li>
+    </ul>
+    <p style="margin-top:8px"><b>Intervention :</b> joint spi, entretoise et joint torique, moteur en place. Durée indicative : 3 à 4 h. <a href="#optA">Voir l'option A</a>.</p>
+  </div>
+  <div>
+    <h4>Roulement fatigué → Option B</h4>
+    <ul>
+      <li>Jeu radial de la poulie avant, courroie déposée.</li>
+      <li>Grondement qui varie avec la vitesse en 5e, en roue libre comme en charge.</li>
+      <li>Particules métalliques sur le bouchon magnétique du primaire.</li>
+      <li>Fuite qui revient alors que le joint vient d'être changé.</li>
+    </ul>
+    <p style="margin-top:8px"><b>Intervention :</b> dépose du moteur et ouverture des carters. Durée indicative : 25 à 30 h d'atelier. <a href="#procedure">Voir la marche à suivre</a>.</p>
+  </div>
+</div>
+<div class="crit">
+  <p class="ttl">Points critiques du diagnostic</p>
+  <ul>
+    <li>Une fuite derrière la poulie peut venir de <b>trois endroits</b> : le joint spi de carter, le joint en bout de pignon de 5e (l'huile sort alors le long de l'arbre primaire) ou le joint torique du pignon de 5e. Dégraissez, roulez 10 km, puis observez d'où vient l'huile.</li>
+    <li>Contrôlez le jeu <b>courroie déposée</b>. Avec la courroie, sa tension masque le jeu.</li>
+    <li>Avant d'ouvrir les carters pour un problème de sélection, vérifiez d'abord le niveau du primaire, le réglage d'embrayage, la tension de chaîne primaire et le serrage du pivot de sélecteur.</li>
+  </ul>
+</div>
+
+<h3 id="bruit">Bruit suspect : localiser avant d'ouvrir le moteur</h3>
+<p>Sur un XB, plusieurs pièces bon marché font un bruit proche de celui d'un roulement de sortie de boîte. Faites ces contrôles dans l'ordre, du moins cher au plus cher. N'ouvrez les carters que lorsque toutes les autres sources sont écartées.</p>
+<div class="tbl"><table>
+<thead><tr><th>Ordre</th><th>Source possible</th><th>Signe typique</th><th>Contrôle</th><th>Coût si c'est ça</th></tr></thead>
+<tbody>
+<tr><td class="mono">1</td><td>Habillage, écrans thermiques, échappement</td><td>Vibration métallique à certains régimes</td><td>Appuyer la main sur chaque pièce, moteur tournant ; contrôler colliers et fixations</td><td><span class="tag hi">Faible</span></td></tr>
+<tr><td class="mono">2</td><td><b>Galet tendeur de courroie</b></td><td>Grondement ou sifflement qui suit la vitesse de la roue, même embrayage tiré en roue libre</td><td>Courroie déposée, tourner le galet à la main : point dur, bruit, jeu. Panne fréquente sur XB</td><td><span class="tag hi">Faible</span> roue complète</td></tr>
+<tr><td class="mono">3</td><td>Courroie, poulie arrière</td><td>Claquement ou ronflement régulier, à chaque tour de courroie</td><td>Dents usées, caillou incrusté, usure d'un flanc (alignement), poulie arrière marquée</td><td><span class="tag mid">Moyen</span></td></tr>
+<tr><td class="mono">4</td><td>Roulements de roue arrière</td><td>Grondement qui suit la vitesse, en roue libre comme en charge</td><td>Roue levée, courroie déposée : tourner la roue, chercher le jeu latéral</td><td><span class="tag hi">Faible</span></td></tr>
+<tr><td class="mono">5</td><td>Butée d'embrayage</td><td>Bruit qui apparaît ou disparaît quand on tire le levier, au point mort</td><td>Moteur au ralenti, point mort : comparer levier relâché et levier tiré</td><td><span class="tag mid">Moyen</span> couvercle d'inspection</td></tr>
+<tr><td class="mono">6</td><td>Transmission primaire : chaîne, patin tendeur, aiguilles de cloche</td><td>Cliquetis ou bruissement côté gauche, variable avec l'embrayage</td><td>Stéthoscope sur le carter primaire ; vidange : aimant et couleur de l'huile ; tension de chaîne</td><td><span class="tag mid">Moyen</span> phase 3 seule</td></tr>
+<tr><td class="mono">7</td><td><b>Roulement de sortie de boîte, aiguilles du pignon de 5e</b></td><td>Grondement localisé derrière la poulie avant, qui change avec la charge</td><td>Courroie déposée : jeu radial de la poulie avant (comparateur). Stéthoscope sur le carter droit, au plus près de la poulie. Paillettes sur l'aimant</td><td><span class="tag chk">Élevé</span> option B</td></tr>
+<tr><td class="mono">8</td><td>Moteur : roulements de vilebrequin, distribution, poussoirs</td><td>Bruit qui suit le régime moteur, même à l'arrêt au point mort</td><td>Stéthoscope sur le carter de distribution et sur le bas moteur ; donner des coups de gaz au point mort</td><td><span class="tag chk">Élevé</span></td></tr>
+</tbody></table></div>
+<div class="crit">
+  <p class="ttl">Points critiques du diagnostic du bruit</p>
+  <ul>
+    <li><b>Deux questions trient la plupart des cas.</b> Le bruit suit-il le régime moteur (au point mort, à l'arrêt) ou la vitesse de la moto (en roue libre, embrayage tiré) ? S'il suit la vitesse, cherchez d'abord dans les lignes 2 à 4 du tableau.</li>
+    <li>Déposer la courroie (phase 2) coûte peu de temps et teste d'un coup le galet, la roue arrière et le jeu de la poulie avant. C'est le meilleur test avant de décider d'ouvrir le moteur.</li>
+    <li>Pour mesurer le jeu radial de la poulie avant, posez un comparateur sur la poulie, courroie déposée, puis tirez et poussez fermement. Tout jeu perceptible confirme l'usure.</li>
+    <li>Moteur tournant et roue arrière levée : éloignez mains, vêtements et outils de la courroie et des poulies. Le stéthoscope se pose sur les carters, jamais près des pièces en rotation.</li>
+    <li>Si possible, enregistrez le bruit (vidéo avec le son) pour le comparer après réparation.</li>
+  </ul>
+</div>
+
+</section>
+
+<section class="view" id="analyse" data-title="Analyse du bruit" data-tab="analyse" hidden>
+
+<h2><span class="num">04</span>Analyse : bruit à la poulie avant, courroie déposée</h2>
+<p class="lede">Cas observé : courroie déposée, roue arrière et galet tendeur déjà contrôlés et sains. Un bruit se fait entendre quand on tourne la poulie avant à la main. Cette analyse permet de conclure avant d'engager la dépose du moteur.</p>
+<p>Elle demande environ 1 h 30, une vidange du primaire et des pièces bon marché : joint torique de bouchon, éventuellement plaque et vis de blocage. Chaque étape indique le résultat normal et le résultat anormal. Notez les constats dans le <a href="#releve">relevé</a> en fin de chapitre.</p>
+
+<h3>Arbre de décision</h3>
+<div class="tree">
+  <div class="q"><div><b class="step">ÉTAPES 1 À 3 · poulie en place</b>Rotation fluide, sans crantage ni grattement ? Aucun jeu radial ni axial ?</div>
+    <div class="yes"><b>Oui</b>Continuer à l'étape 4.</div>
+    <div class="no"><b>Non : crantage net ou jeu mesurable</b>Usure interne très probable. Faire tout de même les étapes 4 à 8 pour le confirmer.</div></div>
+  <div class="q"><div><b class="step">ÉTAPES 4 À 6 · poulie et entretoise déposées</b>Le bruit disparaît-il quand on tourne le pignon de 5e nu ?</div>
+    <div class="yes"><b>Oui</b>La cause est externe : joint spi, entretoise, cannelures ou écrou. <strong>Option A</strong>, moteur en place.</div>
+    <div class="no"><b>Non</b>La cause est dans la boîte. Continuer aux étapes 7 et 8.</div></div>
+  <div class="q"><div><b class="step">ÉTAPES 7 ET 8 · pignon nu et aimant de vidange</b>Pas de jeu sur le pignon nu, aimant propre, clics légers et réguliers seulement ?</div>
+    <div class="yes"><b>Oui</b>Bruit de denture normal. Remonter et contrôler de nouveau après 500 km (étape 9).</div>
+    <div class="no"><b>Non : jeu, crantage ou paillettes</b>Usure interne confirmée. <strong>Option B</strong> : dépose du moteur et ouverture des carters.</div></div>
+</div>
+
+<article class="phase">
+<header><span class="ph">PRÉPARATION</span><h3>Conditions du test</h3><span class="dur">≈ 10 min</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li>Batterie débranchée (câble −), pour que personne ne puisse lancer le démarreur.</li>
+<li>Boîte au <b>point mort</b>. Vérifiez-le en tournant la poulie : le moteur ne doit pas être entraîné.</li>
+<li>Moteur froid, atelier calme. Prévoyez deux personnes : l'une tourne, l'autre écoute.</li>
+<li>Matériel : comparateur sur support magnétique, stéthoscope de mécanicien, lampe, gants, bac de vidange, papier absorbant blanc, téléphone pour filmer avec le son.</li>
+</ol>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 1</span><h3>Qualifier le bruit, poulie en place</h3><span class="dur">≈ 10 min</span></header>
+<div class="phase-body">
+<p>Tournez lentement la poulie, 3 tours dans chaque sens, puis plus vite. Filmez avec le son. Notez le type de bruit et ce que l'on ressent dans la main.</p>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Rotation fluide avec une légère résistance constante (huile). Petits clics réguliers liés au jeu entre les dents des pignons.</div>
+  <div class="ko"><b>Anormal</b>Crantage ou points durs, grattement « sableux », grondement, résistance qui varie au cours d'un tour.</div>
+</div>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>La sensation dans la main compte plus que le bruit. Un roulement abîmé se sent : il « crante » ou « gratte ».</li>
+<li>Un frottement sec ou un couinement continu oriente vers la lèvre du joint spi sur l'entretoise.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 2</span><h3>Localiser au stéthoscope</h3><span class="dur">≈ 10 min</span></header>
+<div class="phase-body">
+<p>Pendant qu'une personne tourne la poulie, l'autre pose la pointe du stéthoscope sur le carter droit au plus près de la poulie, puis plus loin sur le carter droit, puis sur le carter primaire côté gauche.</p>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Bruit faible et diffus, à peu près le même partout.</div>
+  <div class="ko"><b>Anormal</b>Bruit nettement plus fort au plus près de la poulie : il désigne la zone du roulement de sortie de boîte.</div>
+</div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 3</span><h3>Mesurer le jeu, poulie en place</h3><span class="dur">≈ 15 min</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li><b>Jeu radial.</b> Posez le palpeur du comparateur sur le bord de la poulie, perpendiculaire à l'axe. Tirez la poulie fermement vers le haut, puis vers le bas, sans la faire tourner. Notez l'écart. Recommencez à 90°.</li>
+<li><b>Jeu axial.</b> Palpeur sur la face de la poulie, parallèle à l'axe. Tirez la poulie vers vous, puis poussez-la vers le carter. Notez l'écart.</li>
+<li>Faites 3 mesures et gardez la valeur répétable.</li>
+</ol>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Jeu radial et axial pratiquement nuls : quelques centièmes au plus, sans « clac » perceptible à la main.</div>
+  <div class="ko"><b>Anormal</b>Jeu perceptible à la main, ou mesurable et répétable au comparateur. Le roulement est usé.</div>
+</div>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Fixez le support du comparateur sur une partie rigide du carter, pas sur le cache-pignon.</li>
+<li>Le manuel ne donne pas de tolérance chiffrée pour ce jeu. Retenez la règle d'atelier : un jeu que l'on sent à la main n'est pas acceptable.</li>
+<li>Si l'écrou de poulie était desserré, la poulie peut bouger sur ses cannelures et fausser la mesure. C'est contrôlé à l'étape 4.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 4</span><h3>Déposer la poulie et contrôler le serrage</h3><span class="dur">≈ 20 min</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li>Déposez les 2 vis et la plaque de blocage. Notez si la plaque et les vis étaient bien en place et serrées.</li>
+<li>Montez l'outil de maintien. Desserrez l'écrou avec une clé dynamométrique réglée en desserrage, ou au moins en notant l'effort. <b>Pas à gauche : il se desserre dans le sens des aiguilles d'une montre.</b></li>
+<li>Déposez la poulie, puis l'entretoise de sortie et son joint torique.</li>
+</ol>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Écrou très serré : il a été monté à 67,8 Nm plus 30 à 40°. Plaque et vis en place.</div>
+  <div class="ko"><b>Anormal</b>Écrou qui part facilement, plaque ou vis desserrées. La poulie a pu bouger : elle cogne sur les cannelures, ce qui fait du bruit et use les pièces.</div>
+</div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 5</span><h3>Inspecter les pièces déposées</h3><span class="dur">≈ 15 min</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li><b>Entretoise.</b> Regardez la portée du joint spi : sillon, rayures, trace bleuie (échauffement), dépôt dur.</li>
+<li><b>Joint spi</b> (en place dans le carter) : lèvre fendue, durcie, retournée, suintement d'huile.</li>
+<li><b>Cannelures</b> de la poulie et du pignon de 5e : marques de matage, arêtes brillantes, jeu en rotation de la poulie remise sur le pignon.</li>
+<li><b>Fuite</b> : huile entre le pignon de 5e et l'arbre primaire (joint en bout de pignon) ou autour du joint spi.</li>
+</ol>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Portée de l'entretoise lisse et régulière, joint souple et sec, cannelures nettes, aucun jeu en rotation de la poulie sur le pignon.</div>
+  <div class="ko"><b>Anormal</b>Entretoise creusée, joint abîmé, cannelures matées ou poulie qui tourne avec du jeu sur le pignon.</div>
+</div>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Des cannelures matées <b>sur le pignon de 5e</b> imposent de le remplacer, donc d'ouvrir les carters (option B). Des cannelures matées sur la poulie seule se règlent en remplaçant la poulie.</li>
+<li>Photographiez chaque pièce avant de la nettoyer.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph" style="color:var(--crit)">ÉTAPE 6</span><h3>Le test décisif : tourner le pignon de 5e nu</h3><span class="dur">≈ 10 min</span></header>
+<div class="phase-body">
+<p>Poulie et entretoise déposées, le joint spi ne frotte plus sur rien. Tournez le pignon de 5e à la main, avec un gant sur les cannelures ou avec une clé à sangle, 3 tours dans chaque sens. Comparez avec la vidéo de l'étape 1.</p>
+<div class="expect">
+  <div class="ok"><b>Le bruit a disparu</b>Il venait du joint spi, de l'entretoise ou du montage de la poulie. Conclusion : <strong>option A</strong>, moteur en place.</div>
+  <div class="ko"><b>Le bruit est toujours là</b>Il vient de l'intérieur de la boîte. Faites les étapes 7 et 8 pour savoir s'il est normal ou non.</div>
+</div>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>N'utilisez ni pince ni étau sur les cannelures : une cannelure abîmée oblige à changer le pignon de 5e.</li>
+<li>Restez au point mort. En prise, le moteur est entraîné, et ses bruits et sa compression faussent le test.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 7</span><h3>Jeu sur le pignon de 5e nu</h3><span class="dur">≈ 10 min</span></header>
+<div class="phase-body">
+<p>Refaites la mesure de l'étape 3 directement sur le pignon de 5e : palpeur sur son épaulement, poussée radiale puis axiale à la main. Cette mesure est plus fiable, parce que les cannelures n'interviennent plus.</p>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Aucun jeu perceptible, quelques centièmes au plus au comparateur.</div>
+  <div class="ko"><b>Anormal</b>Jeu radial ou axial perceptible. Le roulement de sortie de boîte, ou les aiguilles du pignon de 5e, sont usés.</div>
+</div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 8</span><h3>Vidange du primaire et lecture de l'aimant</h3><span class="dur">≈ 20 min</span></header>
+<div class="phase-body">
+<p>Sur le XB, le primaire et la boîte partagent la même huile. Vidangez dans un bac propre, puis déposez le bouchon magnétique sur un papier blanc. Filtrez une partie de l'huile à travers un papier absorbant.</p>
+<div class="expect">
+  <div class="ok"><b>Normal</b>Fine pâte grise sur l'aimant, comme un léger duvet. Huile sombre mais homogène.</div>
+  <div class="ko"><b>Anormal</b>Paillettes brillantes, éclats visibles à l'œil, grains qui crissent entre les doigts, huile grise métallisée.</div>
+</div>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Gardez l'aimant dans un sachet et photographiez-le : il servira de référence pour l'étape 9.</li>
+<li>Joint torique neuf sur le bouchon (réf. 11105). Loctite 565. Couple : <span class="torque">19–40,7 Nm</span>.</li>
+</ul></div>
+</div>
+</article>
+
+<article class="phase">
+<header><span class="ph">ÉTAPE 9</span><h3>Si tout est normal : remonter et contrôler de nouveau</h3><span class="dur">≈ 1 h + 500 km</span></header>
+<div class="phase-body">
+<p>Cas des résultats rassurants : bruit présent sans poulie, mais faible et régulier, sans jeu, aimant propre.</p>
+<ol class="steps">
+<li>Remplacez le joint spi, le joint torique d'entretoise et l'entretoise si elle est marquée (option A). C'est une opération peu coûteuse et elle supprime un doute.</li>
+<li>Remontez la poulie avec un écrou, une plaque et des vis neufs : <span class="torque">67,8 Nm + 30 à 40°</span>, 45° au maximum. Vis de plaque : <span class="torque">10,2–12,4 Nm</span>.</li>
+<li>Faites le plein d'huile neuve, remontez la courroie et faites un essai routier.</li>
+<li>Après 500 km : vidangez, lisez l'aimant et comparez-le avec la photo de l'étape 8. Refaites les étapes 1 et 3, courroie déposée.</li>
+</ol>
+<div class="expect">
+  <div class="ok"><b>Situation stable</b>Aimant propre, pas de jeu, bruit inchangé. Le roulement n'est pas en cause. Surveillance à chaque vidange.</div>
+  <div class="ko"><b>Situation qui se dégrade</b>Nouvelles paillettes, jeu apparu ou bruit plus fort. Option B à planifier.</div>
+</div>
+</div>
+</article>
+
+<h3>Conclusions possibles</h3>
+<div class="tbl"><table>
+<thead><tr><th>Constats</th><th>Conclusion</th><th>Suite</th></tr></thead>
+<tbody>
+<tr><td>Bruit disparu sans poulie (étape 6), entretoise ou joint marqués</td><td>Frottement du joint spi ou entretoise usée</td><td><span class="tag hi">Option A</span> joint spi, entretoise, joint torique, moteur en place</td></tr>
+<tr><td>Écrou desserré ou cannelures de la poulie matées, pignon de 5e intact</td><td>Poulie qui bouge sur ses cannelures</td><td><span class="tag hi">Option A</span> plus poulie, écrou, plaque et vis neufs</td></tr>
+<tr><td>Cannelures du pignon de 5e matées</td><td>Pignon de 5e à remplacer</td><td><span class="tag chk">Option B</span></td></tr>
+<tr><td>Bruit persistant sans poulie, avec crantage, jeu ou paillettes</td><td>Roulement de sortie de boîte ou aiguilles du pignon de 5e usés</td><td><span class="tag chk">Option B</span></td></tr>
+<tr><td>Bruit persistant sans poulie, faible et régulier, sans jeu, aimant propre</td><td>Bruit de denture normal</td><td><span class="tag mid">Surveillance</span> étape 9, contrôle à 500 km</td></tr>
+<tr><td>Résultats contradictoires (par exemple pas de jeu, mais aimant chargé)</td><td>Doute</td><td><span class="tag mid">Étape 9</span> : contrôler l'évolution à 500 km avant de décider</td></tr>
+</tbody></table></div>
+
+<h3 id="releve">Relevé des constats</h3>
+<p class="hint">Les valeurs saisies restent enregistrées dans ce navigateur uniquement. Sur le PDF imprimé, remplissez la colonne à la main.</p>
+<div class="tbl rec"><table>
+<thead><tr><th>Étape</th><th>Point contrôlé</th><th>Normal attendu</th><th>Constat</th></tr></thead>
+<tbody>
+<tr><td class="mono">1</td><td>Type de bruit et ressenti</td><td>Fluide, clics légers réguliers</td><td><input id="r1" type="text" aria-label="Constat étape 1"></td></tr>
+<tr><td class="mono">2</td><td>Zone où le bruit est le plus fort</td><td>Bruit diffus</td><td><input id="r2" type="text" aria-label="Constat étape 2"></td></tr>
+<tr><td class="mono">3</td><td>Jeu radial / axial, poulie en place</td><td>≈ 0 / ≈ 0</td><td><input id="r3" type="text" aria-label="Constat étape 3"></td></tr>
+<tr><td class="mono">4</td><td>Serrage de l'écrou, plaque et vis</td><td>Très serré, plaque en place</td><td><input id="r4" type="text" aria-label="Constat étape 4"></td></tr>
+<tr><td class="mono">5</td><td>Entretoise, joint spi, cannelures</td><td>Lisses, souples, nettes</td><td><input id="r5" type="text" aria-label="Constat étape 5"></td></tr>
+<tr><td class="mono">6</td><td>Bruit sur le pignon de 5e nu</td><td>—</td><td><input id="r6" type="text" aria-label="Constat étape 6"></td></tr>
+<tr><td class="mono">7</td><td>Jeu radial / axial, pignon nu</td><td>≈ 0 / ≈ 0</td><td><input id="r7" type="text" aria-label="Constat étape 7"></td></tr>
+<tr><td class="mono">8</td><td>Aimant et huile</td><td>Fine pâte grise</td><td><input id="r8" type="text" aria-label="Constat étape 8"></td></tr>
+<tr><td class="mono">→</td><td><b>Conclusion</b></td><td>Option A, option B ou surveillance</td><td><input id="r9" type="text" aria-label="Conclusion"></td></tr>
+</tbody></table></div>
+
+</section>
+
+<section class="view" id="procedure" data-title="Marche à suivre" data-tab="procedure" hidden>
+
+<h2><span class="num">05</span>Marche à suivre : remplacement du roulement (option B)</h2>
+<p>Procédure établie d'après le manuel atelier Buell XB 2009 (manuel 99490-09Y). Les renvois « § » et « p. » donnent la section et la page imprimée du manuel. Sur le XB, <b>la transmission primaire est à gauche</b> ; <b>la sortie de boîte, la poulie avant et la courroie sont à droite</b>.</p>
+<div class="flow" aria-label="Enchaînement des phases">
+<span>0 Préparation</span><i>→</i><span>1 Sécurité, vidanges</span><i>→</i><span>2 Poulie avant</span><i>→</i><span>3 Dépose moteur</span><i>→</i><span>4 Démontage moteur</span><i>→</i><span>5 Ouverture carters</span><i>→</i><span class="hot">6 Roulement</span><i>→</i><span>7 Boîte, fermeture</span><i>→</i><span>8 Remontage moteur</span><i>→</i><span>9 Repose moteur</span><i>→</i><span>10 Finitions, essai</span>
+</div>
+
+<h3>Phases</h3>
+<ol class="phase-list"><li><a href="#ph0"><span class="n">0</span><span class="t">Préparation</span><span class="count" data-phase="0"></span></a></li><li><a href="#ph1"><span class="n">1</span><span class="t">Sécurité, vidanges</span><span class="count" data-phase="1"></span></a></li><li><a href="#ph2"><span class="n">2</span><span class="t">Poulie avant</span><span class="count" data-phase="2"></span></a></li><li><a href="#ph3"><span class="n">3</span><span class="t">Dépose moteur</span><span class="count" data-phase="3"></span></a></li><li><a href="#ph4"><span class="n">4</span><span class="t">Démontage moteur</span><span class="count" data-phase="4"></span></a></li><li><a href="#ph5"><span class="n">5</span><span class="t">Ouverture des carters</span><span class="count" data-phase="5"></span></a></li><li><a href="#ph6"><span class="n">6</span><span class="t">Roulement de sortie</span><span class="count" data-phase="6"></span></a></li><li><a href="#ph7"><span class="n">7</span><span class="t">Boîte, fermeture carters</span><span class="count" data-phase="7"></span></a></li><li><a href="#ph8"><span class="n">8</span><span class="t">Remontage moteur</span><span class="count" data-phase="8"></span></a></li><li><a href="#ph9"><span class="n">9</span><span class="t">Repose moteur</span><span class="count" data-phase="9"></span></a></li><li><a href="#ph10"><span class="n">10</span><span class="t">Finitions, essai</span><span class="count" data-phase="10"></span></a></li></ol>
+<h3 id="optA">Option A : remplacement du joint spi seul, moteur en place</h3>
+<div class="callout danger">
+  <p class="ttl">Hors manuel : décision du mécanicien</p>
+  <p>Le manuel ne décrit <b>aucune procédure moteur en place</b> : il ne dépose le joint spi de carter qu'une fois les carters ouverts (§5.9 : « Servicing of transmission components requires removing the engine and disassembling the crankcase »). En revanche, il pose le joint neuf <b>par l'extérieur, pignon de 5e en place</b>, avec le kit HD-47856 (§5.12, p. 5-45). L'option A est donc mécaniquement possible, mais l'extraction du vieux joint sans outil dédié est sous la responsabilité du mécanicien.</p>
+</div>
+<ol class="steps">
+<li>Réalisez les phases 1 (sans vidange moteur) et 2.</li>
+<li>Déposez l'entretoise de sortie et son joint torique.</li>
+<li>Extrayez le joint spi avec un extracteur de joints, sans toucher l'alésage ni le pignon de 5e. Récupérez l'huile qui s'écoule.</li>
+<li>Montez le pilote HD-47856-2 sur la bague intérieure du roulement. Huilez les lèvres du joint neuf au Formula+ et présentez-le d'équerre.</li>
+<li>Vissez l'adaptateur HD-47856-4 à la main, <b>sans le serrer</b>. Il a un pas à gauche.</li>
+<li>Montez l'installeur HD-47856-1 et l'écrou HD-47856-5. Tenez l'adaptateur et serrez l'écrou avec la clé crowfoot HD-47856-7 jusqu'à ce que la face du joint affleure le bord de l'alésage. Un retrait de <span class="torque">0,76 mm</span> au plus est admis.</li>
+<li>Remontez l'entretoise (neuve si la portée est marquée) et le joint torique 11113 neuf, puis réalisez la phase 10 (poulie, courroie, niveau du primaire).</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Une entretoise rayée détruit un joint neuf en quelques centaines de kilomètres. Remplacez-la au moindre doute.</li>
+<li>Pendant l'extraction, l'alésage ne doit pas être rayé. Une rayure dans l'alésage provoque une fuite permanente.</li>
+<li>Si la fuite revient vite, l'origine est ailleurs : le joint en bout de pignon de 5e ou le roulement. Passez à l'option B.</li>
+</ul></div>
+
+</section>
+
+<section class="view" id="couples" data-title="Couples" data-tab="couples" hidden>
+
+<h2><span class="num">06</span>Couples de serrage</h2>
+<p>Valeurs du manuel atelier Buell XB 2009 (99490-09Y). La colonne « Page » donne la page imprimée du manuel.</p>
+<label class="sr" for="torqueSearch">Rechercher une fixation</label><input id="torqueSearch" class="search" type="search" placeholder="Rechercher : poulie, culasse, carter…"><div class="tbl"><table>
+<thead><tr><th>Fixation</th><th>Couple</th><th>Produit, remarque</th><th>Page</th></tr></thead>
+<tbody>
+<tr><th colspan="4">Sortie de boîte, courroie</th></tr>
+<tr><td><b>Écrou de poulie avant</b> (pas à gauche)</td><td class="mono">67,8 Nm (50 ft-lb) + 30–40°, 45° max</td><td>Loctite 271, collerette huilée 20W50. Ne jamais desserrer pour aligner</td><td class="mono">5-58</td></tr>
+<tr><td>Vis de plaque de blocage</td><td class="mono">10,2–12,4 Nm (90–110 in-lb)</td><td>3 remontages au maximum</td><td class="mono">5-58</td></tr>
+<tr><td>Écrous du support de galet tendeur</td><td class="mono">45–47 Nm (33–35 ft-lb)</td><td></td><td class="mono">5-1</td></tr>
+<tr><td>Vis de la roue du galet</td><td class="mono">27,1–31,2 Nm (20–23 ft-lb)</td><td></td><td class="mono">5-1</td></tr>
+<tr><td>Jambe de force du bras oscillant</td><td class="mono">34–37 Nm (25–27 ft-lb)</td><td></td><td class="mono">5-2</td></tr>
+<tr><td>Axe arrière</td><td class="mono">31,2–36,6 Nm, −2 tours, puis 65–70,5 Nm</td><td>Anti-seize, jambe de force en place</td><td class="mono">5-58</td></tr>
+<tr><td>Vis de pincement de l'axe arrière</td><td class="mono">54–61 Nm (40–45 ft-lb)</td><td></td><td class="mono">5-58</td></tr>
+<tr><td>Cache-pignon</td><td class="mono">1,4–4 Nm (12–36 in-lb)</td><td>Loctite 222 sur la vis longue</td><td class="mono">2-126</td></tr>
+<tr><th colspan="4">Primaire, boîte, carters</th></tr>
+<tr><td>Vis de pignon moteur</td><td class="mono">210–224 Nm (155–165 ft-lb)</td><td>Loctite 271</td><td class="mono">5-1</td></tr>
+<tr><td>Écrou d'embrayage (pas à gauche)</td><td class="mono">94,9–108,5 Nm (70–80 ft-lb)</td><td>Face « OUT » vers l'écrou</td><td class="mono">5-1</td></tr>
+<tr><td>Vis du carter primaire</td><td class="mono">11,3–13,5 Nm (100–120 in-lb)</td><td>Ordre de serrage du manuel</td><td class="mono">5-2</td></tr>
+<tr><td>Couvercle d'inspection d'embrayage</td><td class="mono">9,5–12 Nm (84–108 in-lb)</td><td>Joint neuf, en croix</td><td class="mono">1-28</td></tr>
+<tr><td>Bouchon de vidange primaire</td><td class="mono">19–40,7 Nm (14–30 ft-lb)</td><td>Loctite 565, joint torique 11105 neuf</td><td class="mono">5-2</td></tr>
+<tr><td>Vis de carter 5/16 (14 vis)</td><td class="mono">20,3–25 Nm (15–19 ft-lb)</td><td>Loctite 271, pas d'ordre de serrage</td><td class="mono">5-53, 3-95</td></tr>
+<tr><td>Vis de retenue de l'arbre secondaire</td><td class="mono">44,8–50 Nm (33–37 ft-lb)</td><td>Loctite 271, boîte en prise</td><td class="mono">5-55</td></tr>
+<tr><td>Contacteur de point mort</td><td class="mono">11–13 Nm (100–120 in-lb)</td><td>Loctite 242</td><td class="mono">5-53</td></tr>
+<tr><td>Supports de sélecteur, bride de pédale</td><td class="mono">30–32,5 Nm (22–24 ft-lb)</td><td>Loctite 271</td><td class="mono">5-2</td></tr>
+<tr><td>Vis de serrage du levier de sélection / biellettes</td><td class="mono">5,4–7 Nm / 4–7 Nm</td><td></td><td class="mono">5-2</td></tr>
+<tr><th colspan="4">Haut moteur, distribution</th></tr>
+<tr><td>Goujons de cylindre</td><td class="mono">14–27 Nm (10–20 ft-lb)</td><td>Jusqu'à l'épaulement</td><td class="mono">3-96</td></tr>
+<tr><td>Vis de culasse</td><td class="mono">11–14 → 18–20 Nm, desserrer, 11–14 → 18–20 Nm, +90°</td><td>Ordre 1 → 4, filets huilés</td><td class="mono">3-48</td></tr>
+<tr><td>Boîtes de culbuteurs inférieures</td><td class="mono">24–30 Nm (5/16) · 15–17,5 Nm (1/4)</td><td>En croix</td><td class="mono">3-48</td></tr>
+<tr><td>Couvercles de culbuteurs supérieurs</td><td class="mono">13,6–18,9 Nm</td><td>Joints neufs</td><td class="mono">3-48</td></tr>
+<tr><td>Écrou d'arbre de pignon de distribution</td><td class="mono">26–29 Nm + 15–19°</td><td>Loctite 271, outil HD-43984</td><td class="mono">3-80</td></tr>
+<tr><td>Corps et couvercle de pompe à huile</td><td class="mono">11,3–13,6 Nm</td><td>Ordre du manuel, deux passes</td><td class="mono">3-65</td></tr>
+<tr><td>Manocontact d'huile</td><td class="mono">11–13,8 Nm</td><td>Loctite 565</td><td class="mono">3-65</td></tr>
+<tr><td>Bougies</td><td class="mono">16–24 Nm</td><td></td><td class="mono">3-3</td></tr>
+<tr><th colspan="4">Fixations moteur</th></tr>
+<tr><td>Isolateur avant : vis et boulon</td><td class="mono">66–69 Nm (49–51 ft-lb)</td><td></td><td class="mono">3-28</td></tr>
+<tr><td>Isolateur arrière : 4 vis neuves et boulon</td><td class="mono">33,9–36,6 Nm (25–27 ft-lb)</td><td>Vis arrière d'abord</td><td class="mono">3-24, 3-28</td></tr>
+<tr><td>Biellettes avant, centrale, arrière</td><td class="mono">33,9–36,6 Nm (25–27 ft-lb)</td><td>Ordre du §3.6</td><td class="mono">3-28</td></tr>
+<tr><td>Support de biellette centrale</td><td class="mono">40,6–44,7 Nm (30–33 ft-lb)</td><td></td><td class="mono">3-24</td></tr>
+<tr><td>Support en V au cadre</td><td class="mono">13,6–16,3 Nm</td><td></td><td class="mono">3-28</td></tr>
+<tr><td>Axe de pivot du bras oscillant</td><td class="mono">60–62 Nm (44–46 ft-lb)</td><td>Anti-seize</td><td class="mono">3-25</td></tr>
+<tr><td>Vis de pincement du pivot</td><td class="mono">23–25,8 Nm (17–19 ft-lb)</td><td>Loctite 271</td><td class="mono">3-25</td></tr>
+<tr><td>Écrous de collecteur</td><td class="mono">8,1–10,8 Nm</td><td>Cylindre avant d'abord</td><td class="mono">3-27</td></tr>
+<tr><td>Support arrière de silencieux</td><td class="mono">43,4–48,8 Nm</td><td>Loctite 271</td><td class="mono">3-29</td></tr>
+<tr><td>Colliers P des durites d'huile</td><td class="mono">4,5–5,6 Nm</td><td></td><td class="mono">3-30</td></tr>
+<tr><td>Bobine d'allumage</td><td class="mono">13,6–16,3 Nm</td><td></td><td class="mono">3-29</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section class="view" id="kit" data-title="Pièces et outils" data-tab="kit" hidden>
+
+<h2><span class="num">07</span>Kit mécanicien</h2>
+<p>Les cases cochées restent enregistrées dans ce navigateur uniquement.</p>
+
+<h3 id="outils">Outillage spécial</h3>
+<div class="tbl"><table>
+<thead><tr><th>Outil</th><th>Référence</th><th>Phase</th></tr></thead>
+<tbody>
+<tr><td>Kit d'extraction et de pose du pignon de 5e : plaque, cuvettes d'extraction et de pose, boulon de 8 in, rondelle, poussoirs</td><td class="mono">B-45847, HD-35316-11, -12, -4A, -7, -9, -8. Équivalent JIMS 35316-80 (à vérifier)</td><td class="mono">6</td></tr>
+<tr><td>Kit de pose du joint spi de carter</td><td class="mono">HD-47856 (-1, -2, -4, -5, -7)</td><td class="mono">6, A</td></tr>
+<tr><td>Outil de pose des aiguilles du pignon de 5e</td><td class="mono">HD-47855</td><td class="mono">6</td></tr>
+<tr><td>Extracteur à griffes et coin, pour la bague intérieure</td><td class="mono">HD-95635-46 + HD-95637-46B</td><td class="mono">6</td></tr>
+<tr><td>Outil de maintien de poulie avant</td><td class="mono">B-43982 + entretoise et vis de B-45659</td><td class="mono">2, 8</td></tr>
+<tr><td>Clé d'écrou de poulie</td><td class="mono">HD-46288 ou HD-94660-37B</td><td class="mono">2, 8</td></tr>
+<tr><td>Biellette de blocage primaire (XB12)</td><td class="mono">HD-46283</td><td class="mono">3, 8</td></tr>
+<tr><td>Compresseur de ressort d'embrayage et vis</td><td class="mono">HD-38515-A + HD-38515-91</td><td class="mono">3, 8</td></tr>
+<tr><td>Extracteur de pignon moteur</td><td class="mono">HD-97292-61</td><td class="mono">3</td></tr>
+<tr><td>Outil de remplacement des aiguilles de cloche d'embrayage (si besoin)</td><td class="mono">B-45926</td><td class="mono">3</td></tr>
+<tr><td>Extracteur de boîte (sortie du carter gauche)</td><td class="mono">B-43895-1 (figure : B-43985-1)</td><td class="mono">5</td></tr>
+<tr><td>Pose de la boîte : support, guide, outil de pose</td><td class="mono">B-46285, B-43985-4, B-43985-3</td><td class="mono">7</td></tr>
+<tr><td>Guide de vilebrequin</td><td class="mono">HD-42326-B</td><td class="mono">7</td></tr>
+<tr><td>Aide au montage du cliquet de sélection</td><td class="mono">B-45520</td><td class="mono">7</td></tr>
+<tr><td>Pince à circlips de boîte</td><td class="mono">J-5586-A</td><td class="mono">5, 7</td></tr>
+<tr><td>Outil d'écrou d'arbre de pignon de distribution</td><td class="mono">HD-43984</td><td class="mono">8</td></tr>
+<tr><td>Support moteur</td><td class="mono">HD-42310, HD-43646 ou HD-43682</td><td class="mono">4–7</td></tr>
+</tbody></table></div>
+
+<h3>Outillage général</h3>
+<div class="cols">
+<div><ul class="check" data-list="tools">
+<li><label><input type="checkbox" id="t1">Clés dynamométriques 5–25 Nm, 20–100 Nm et 60–250 Nm</label></li>
+<li><label><input type="checkbox" id="t2">Rapporteur d'angle de serrage</label></li>
+<li><label><input type="checkbox" id="t3">Douilles et clés en pouces (SAE), Torx et Torx E</label></li>
+<li><label><input type="checkbox" id="t4">Clés hexagonales en pouces</label></li>
+<li><label><input type="checkbox" id="t5">Pinces à circlips intérieurs et extérieurs</label></li>
+<li><label><input type="checkbox" id="t6">Extracteur de joints spi</label></li>
+</ul></div>
+<div><ul class="check" data-list="tools">
+<li><label><input type="checkbox" id="t7">Presse d'atelier et cales en V</label></li>
+<li><label><input type="checkbox" id="t8">Cric à ciseaux, chandelles, cric de moteur</label></li>
+<li><label><input type="checkbox" id="t9">Pied à coulisse, comparateur et support magnétique</label></li>
+<li><label><input type="checkbox" id="t10">Maillet à embouts tendres, grattoir plastique</label></li>
+<li><label><input type="checkbox" id="t11">Bacs de vidange, entonnoir, éprouvette graduée</label></li>
+<li><label><input type="checkbox" id="t12">Sachets zip, étiquettes, feutre, appareil photo</label></li>
+</ul></div>
+</div>
+
+<h3 id="pieces">Pièces à commander</h3>
+<p>Validez chaque référence avec le VIN chez un concessionnaire H-D ou sur la vue éclatée en ligne. La moto a 17 ans : certaines références ont pu être remplacées par de nouvelles.</p>
+<h4>Obligatoires (option B)</h4>
+<ul class="check" data-list="parts">
+<li><label><input type="checkbox" id="p1">Roulement de sortie de boîte (main drive gear bearing)<span class="ref">8964</span></label></li>
+<li><label><input type="checkbox" id="p2">Circlip d'arrêt du roulement<span class="ref">11161</span></label></li>
+<li><label><input type="checkbox" id="p3">Joint spi de carter, sortie de boîte<span class="ref">12074</span></label></li>
+<li><label><input type="checkbox" id="p4">Joint en bout de pignon de 5e<span class="ref">12030</span></label></li>
+<li><label><input type="checkbox" id="p5">Joint torique du pignon de 5e, sous l'entretoise<span class="ref">11113</span></label></li>
+<li><label><input type="checkbox" id="p7">Joint de carter primaire<span class="ref">25378-02B</span></label></li>
+<li><label><input type="checkbox" id="p8">Joint du couvercle d'embrayage<span class="ref">25377-03A</span></label></li>
+<li><label><input type="checkbox" id="p9">Joint du couvercle d'inspection<span class="ref">34819-03A</span></label></li>
+<li><label><input type="checkbox" id="p10">Joint torique du bouchon de vidange<span class="ref">11105</span></label></li>
+<li><label><input type="checkbox" id="p11">Pochette de joints du haut moteur (culasses, embases, couvre-culbuteurs)<span class="ref">voir catalogue</span></label></li>
+<li><label><input type="checkbox" id="p12">Joints de distribution et de pompe à huile, circlips et cages fendues de boîte<span class="ref">voir catalogue</span></label></li>
+<li><label><input type="checkbox" id="p21">Vis neuves de l'isolateur arrière (×4)<span class="ref">voir Engine Mounts</span></label></li>
+</ul>
+<h4>Conseillées ou selon état</h4>
+<ul class="check" data-list="parts">
+<li><label><input type="checkbox" id="p13">Écrou de poulie<span class="ref">35211-91B</span></label></li>
+<li><label><input type="checkbox" id="p14">Plaque de blocage<span class="ref">40251-92A</span></label></li>
+<li><label><input type="checkbox" id="p15">Vis de plaque de blocage (×2)<span class="ref">3594</span></label></li>
+<li><label><input type="checkbox" id="p16">Entretoise de sortie<span class="ref">40254-02</span></label></li>
+<li><label><input type="checkbox" id="p17">Roulements à aiguilles du pignon de 5e (×2)<span class="ref">35051-89A</span></label></li>
+<li><label><input type="checkbox" id="p18">Joint spi de l'axe de sélection<span class="ref">voir Shifter</span></label></li>
+<li><label><input type="checkbox" id="p19">Roue du galet tendeur, si elle accroche<span class="ref">voir Belts &amp; Sprockets</span></label></li>
+<li><label><input type="checkbox" id="p20">Courroie, si elle est marquée ou a été pliée<span class="ref">G0500.1AKE</span></label></li>
+</ul>
+<h4>Consommables</h4>
+<ul class="check" data-list="parts">
+<li><label><input type="checkbox" id="c1">Huile primaire et boîte H-D Formula+, 1 l<span class="ref">99851-05</span></label></li>
+<li><label><input type="checkbox" id="c2">Huile moteur 20W50, 2,4 l avec le filtre<span class="ref">—</span></label></li>
+<li><label><input type="checkbox" id="c3">Filtre à huile moteur<span class="ref">voir catalogue</span></label></li>
+<li><label><input type="checkbox" id="c4">Graisse pour aiguilles<span class="ref">99857-97</span></label></li>
+<li><label><input type="checkbox" id="c5">Loctite 271 et 272 (rouge), 242 (bleu), 565 (pâte d'étanchéité)<span class="ref">—</span></label></li>
+<li><label><input type="checkbox" id="c6">Pâte grise haute performance, plans de joint de carters<span class="ref">99650-02</span></label></li>
+<li><label><input type="checkbox" id="c8">Loctite 222 et 243, graisse anti-seize<span class="ref">—</span></label></li>
+<li><label><input type="checkbox" id="c7">Nettoyant frein et dégraissant, chiffons non pelucheux<span class="ref">—</span></label></li>
+</ul>
+
+<h3 id="fiche">Fiche d'intervention</h3>
+<form class="sheet" id="sheet" onsubmit="return false">
+  <label for="f-date">Date<input id="f-date" type="date"></label>
+  <label for="f-km">Kilométrage<input id="f-km" type="text" inputmode="numeric" placeholder="km"></label>
+  <label for="f-meca">Mécanicien<input id="f-meca" type="text"></label>
+  <label for="f-opt">Option réalisée<input id="f-opt" type="text" placeholder="A (joint) ou B (roulement)"></label>
+  <label for="f-motor">N° moteur relevé<input id="f-motor" type="text"></label>
+  <label for="f-bear">Réf. du roulement posé<input id="f-bear" type="text"></label>
+  <label class="full" for="f-obs">Constats au démontage (aimant, jeu, état des pièces)<textarea id="f-obs" rows="3"></textarea></label>
+  <label class="full" for="f-ctrl">Couples contrôlés, essai, contrôle à 500 km<textarea id="f-ctrl" rows="3"></textarea></label>
+</form>
+<p><button class="btn ghost" id="resetAll" type="button">Tout réinitialiser (cases et fiches)</button></p>
+</section>
+
+<section class="view" id="sources" data-title="Sources" data-tab="accueil" hidden>
+
+<h2><span class="num">08</span>Sources et limites</h2>
+<ul>
+
+<li>Catalogue pièces officiel 2009 Buell XB, 99574-09Y : <a href="https://serviceinfo.harley-davidson.com/sip/service/document/235579" target="_blank" rel="noopener">serviceinfo.harley-davidson.com</a></li>
+<li>Tables VIN Buell (H-D) : <a href="https://serviceinfo.harley-davidson.com/sip/service/procedure/333693/BLAISE/386247/en_US?nid=4296" target="_blank" rel="noopener">2007</a>, <a href="https://serviceinfo.harley-davidson.com/sip/service/procedure/333945/BLAISE/430692/en_US?nid=4289" target="_blank" rel="noopener">2010</a></li>
+<li>Manuel atelier Buell XB 2009, consulté sur ManualsLib : <a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=438" target="_blank" rel="noopener">pignon de 5e, p. 438</a>, <a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=443" target="_blank" rel="noopener">joint spi, p. 443</a>, <a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=456" target="_blank" rel="noopener">poulie avant, p. 456</a>, <a href="https://www.manualslib.com/manual/1052197/Buell-2009-Xb-Series.html?page=418" target="_blank" rel="noopener">primaire, p. 418</a></li>
+<li>Manuel atelier Buell XB 2008 : <a href="https://www.manualslib.com/manual/1074786/Buell-Xb-2008-Series.html?page=425" target="_blank" rel="noopener">roulement de sortie de boîte, p. 424–429</a></li>
+<li>Manuel Buell XB9S 2004 : <a href="https://www.manualslib.com/manual/1044005/Buell-2004-Xb9s.html?page=491" target="_blank" rel="noopener">accès à la boîte, p. 491</a></li>
+<li>Extraits du manuel Firebolt 2006 : <a href="https://cdn.shopify.com/s/files/1/1713/7809/files/XB_Primary_Drive.pdf" target="_blank" rel="noopener">transmission primaire</a>, <a href="https://cdn.shopify.com/s/files/1/1713/7809/files/XB_Belt_Drive.pdf" target="_blank" rel="noopener">courroie</a></li>
+<li>Forum buellxb.com : <a href="https://www.buellxb.com/threads/tranny-question-xb9r.47759/" target="_blank" rel="noopener">absence de trappe de boîte sur XB</a>, <a href="https://www.buellxb.com/threads/buell-xb-parts-catalogs-that-are-available-online-at-hd.57949/" target="_blank" rel="noopener">index des catalogues en ligne</a></li>
+</ul>
+<div class="callout">
+  <p class="ttl">Limites de ce dossier</p>
+  <p>Ce dossier rassemble des informations publiques. Il ne remplace pas le manuel atelier 99490-09Y, qui fait foi. Les vues éclatées dessinées ici sont des schémas de principe : les vues officielles sont sur le portail H-D. Les références viennent du catalogue officiel 2009 : demandez au concessionnaire si l'une d'elles a été remplacée avant de commander. Les durées sont indicatives, pour un mécanicien équipé de l'outillage spécial.</p>
+</div>
+<footer>Dossier préparé le 15 octobre 2026 pour la Buell XB12Ss Lightning Long, VIN 5MZJX03R5936•••••.</footer>
+
+</section>
+
+<section class="view" id="ph0" data-title="Phase 0 · Préparation" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 0</span><h3>Préparation</h3><span class="dur">≈ 1 h</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li>Confirmez le diagnostic avec le chapitre 4 (analyse du bruit). Relevez le VIN et le numéro moteur.</li>
+<li>Commandez <b>toutes</b> les pièces de la <a href="#pieces">liste</a> avant de démonter : roulement 8964, circlip 11161, joints 12074 et 12030, joint torique 11113, aiguilles 35051-89A, joints du haut moteur et des carters, vis neuves de l'isolateur arrière.</li>
+<li>Réunissez l'outillage spécial (<a href="#outils">liste</a>). Les kits HD-35316, B-45847 et HD-47856 sont indispensables, ainsi que l'extracteur et l'outillage de pose de la boîte (B-43895-1, B-46285, B-43985-3/-4).</li>
+<li>Préparez le poste : pont avec étau de roue, palan pour soutenir le cadre, cric ciseaux large, support moteur, bacs étiquetés, sachets zip, appareil photo.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Ne démontez rien sans le roulement neuf en main.</li>
+<li>Photographiez chaque étape, surtout le cheminement des faisceaux, des durites d'huile et des câbles (le manuel renvoie à sa figure 3-38 pour le routage).</li>
+<li>Rangez la visserie par phase et par élément, dans des sachets étiquetés.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#procedure">← Phases</a><a class="pn next" href="#ph1">Phase 1 →</a></nav>
+</section>
+
+<section class="view" id="ph1" data-title="Phase 1 · Sécurité, vidanges" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 1</span><h3>Mise en sécurité et vidanges</h3><span class="dur">≈ 1 h</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li>Moto sur pont, <b>roue arrière bloquée dans l'étau</b> (§3.5).</li>
+<li>Purgez les durites d'essence : débranchez la pompe à essence et faites tourner le moteur jusqu'à ce qu'il cale.</li>
+<li>Déposez la selle. <b>Débranchez la batterie, câble négatif (−) en premier.</b></li>
+<li>Vidangez le réservoir d'huile moteur, situé dans le bras oscillant.</li>
+<li>Vidangez le carter primaire et la boîte (bain commun) par le bouchon magnétique. <b>Gardez l'aimant</b> et notez ce que vous voyez.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Le cadre contient le carburant : pas de flamme, d'étincelle ni de meulage à proximité.</li>
+<li>Des paillettes sur l'aimant confirment une usure interne. Photographiez-les pour le dossier.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph0">← Phase 0</a><a class="pn next" href="#ph2">Phase 2 →</a></nav>
+</section>
+
+<section class="view" id="ph2" data-title="Phase 2 · Poulie avant" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 2</span><h3>Dépose de la courroie et de la poulie avant (côté droit)</h3><span class="dur">≈ 1 h 30</span></header>
+<div class="phase-body">
+<p class="hint">Déjà fait en partie sur cette moto : la courroie est déposée.</p>
+<ol class="steps">
+<li>Desserrez la vis de pincement de l'axe arrière, puis dévissez l'axe d'environ <b>15 tours</b>.</li>
+<li>Déposez le sabot (chin fairing), le cache-pignon, puis le galet tendeur avec son support.</li>
+<li>Passez la 1re. Déposez les 2 vis CHC et la plaque de blocage.</li>
+<li>Repassez au point mort. Montez l'outil de maintien B-43982 avec l'entretoise et la vis de B-45659.</li>
+<li>Desserrez l'écrou avec la clé HD-94660-37B ou HD-46288. <b>Pas à gauche : on desserre dans le sens des aiguilles d'une montre.</b></li>
+<li>Déposez la courroie avec tous les garde-courroie, puis la poulie et l'entretoise de sortie.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li><b>Écrou à pas à gauche.</b> Forcé dans le mauvais sens, il arrache le filetage du pignon de 5e.</li>
+<li><b>Courroie :</b> rayon de courbure d'au moins 127 mm vers l'avant et 254 mm vers l'arrière. Ne la vrillez pas, ne la pincez pas, ne faites pas levier dessus. Marquez son sens de rotation à la craie.</li>
+<li>Ne serrez jamais l'axe arrière si la jambe de force du bras oscillant est déposée.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph1">← Phase 1</a><a class="pn next" href="#ph3">Phase 3 →</a></nav>
+</section>
+
+<section class="view" id="ph3" data-title="Phase 3 · Dépose moteur" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 3</span><h3>Dépose du moteur</h3><span class="dur">≈ 4 à 6 h</span></header>
+<div class="phase-body">
+<p>Manuel §3.5 « Engine removal ». Le moteur sort <b>par la droite</b>.</p>
+<ol class="steps">
+<li>Déposez le capot d'admission, le filtre à air, les deux écopes et le sabot. Le faisceau alternateur/régulateur est tenu par 3 colliers sous l'écope gauche.</li>
+<li>Déposez le cornet d'admission et bouchez le corps d'injection avec un chiffon. Débranchez la durite d'essence et les câbles d'accélérateur.</li>
+<li>Débranchez et déposez la bobine. Débranchez le capteur de papillon (TPS), les injecteurs, la commande de ralenti (IAC), la sonde de température et la sonde à oxygène.</li>
+<li>Déposez le silencieux et le filtre à huile, puis les platines de repose-pieds des deux côtés. Débranchez le câble d'embrayage.</li>
+<li>Déposez le support en V avec le radiateur d'huile : connecteurs d'alternateur et de régulateur, capteur de position vilebrequin (CKP), durites du radiateur. Déposez la biellette avant : <b>côté support en V d'abord, côté moteur ensuite</b>.</li>
+<li>Déposez la biellette centrale (côté moteur), puis la biellette arrière (côté cadre).</li>
+<li>Côté droit, débranchez le contacteur de point mort, le capteur de vitesse, le câble + du démarreur, le solénoïde et le manocontact d'huile.</li>
+<li>Déposez toutes les durites d'huile (reniflard, alimentation, retour, radiateur). Bouchez chaque orifice aussitôt.</li>
+<li>Déposez les supports de silencieux avant et arrière, puis la béquille latérale (2 vis).</li>
+<li>Soutenez le moteur avec un cric ciseaux large. <b>Soutenez le cadre au palan.</b></li>
+<li>Déposez le boulon et les vis de l'isolateur avant, puis le boulon de l'isolateur arrière et l'axe de pivot du bras oscillant.</li>
+<li>Coupez les colliers du reniflard de boîte (sous l'arrière gauche du capot d'admission sur Lightning) et laissez-le sur le moteur.</li>
+<li>Descendez le cric et sortez le moteur par la droite. Posez-le sur le support HD-42310, HD-43646 ou HD-43682.</li>
+<li>Pour garder un châssis roulant, glissez une cale en bois entre l'isolateur et le bras oscillant et serrez une sangle à cliquet.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li><b>Le moteur porte le cadre et le bras oscillant</b> (l'axe de pivot traverse le moteur). Sans palan, le cadre s'affaisse dès que le boulon de l'isolateur arrière est retiré.</li>
+<li>Notez la position de chaque entretoise, rondelle et collier, notamment le collier du câble d'embrayage sur la biellette avant.</li>
+<li>Bouchez les durites et l'admission : rien ne doit tomber dans le moteur.</li>
+<li>Travaillez à deux pour descendre et sortir le moteur.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph2">← Phase 2</a><a class="pn next" href="#ph4">Phase 4 →</a></nav>
+</section>
+
+<section class="view" id="ph4" data-title="Phase 4 · Démontage moteur" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 4</span><h3>Démontage du moteur sur support</h3><span class="dur">≈ 3 h</span></header>
+<div class="phase-body">
+<h4>Transmission primaire (côté gauche)</h4>
+<ol class="steps">
+<li>Déposez le couvercle d'inspection d'embrayage, puis le carter primaire et son joint.</li>
+<li>Comprimez le ressort diaphragme (HD-38515-A et vis HD-38515-91). Déposez le circlip, le plateau de pression et les disques.</li>
+<li>Bloquez la transmission primaire avec la biellette <b>HD-46283</b> (XB12).</li>
+<li>Déposez l'écrou d'embrayage sur l'arbre primaire (<b>pas à gauche</b>) et la vis du pignon moteur.</li>
+<li>Déposez d'un seul bloc le pignon moteur, la chaîne primaire et la cloche d'embrayage (extracteur HD-97292-61 si besoin).</li>
+</ol>
+<h4>Haut moteur, distribution, accessoires</h4>
+<ol class="steps">
+<li>Déposez culasses, cylindres et pistons selon le manuel (chapitre 3). Repérez avant et arrière.</li>
+<li>Déposez la distribution : sur le XB, c'est le corps de pompe à huile qui ferme le carter de distribution.</li>
+<li>Déposez le démarreur.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Biellette <b>HD-46283</b> pour un XB12 ; la HD-38362 est celle du XB9.</li>
+<li>Écrou d'embrayage à pas à gauche ; la rondelle a sa face « OUT » tournée vers l'écrou.</li>
+<li>Ne mélangez pas les poussoirs, les tiges ni les pistons entre cylindres.</li>
+<li>Contrôlez au passage les aiguilles de la cloche (outil B-45926) et le patin tendeur de chaîne.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph3">← Phase 3</a><a class="pn next" href="#ph5">Phase 5 →</a></nav>
+</section>
+
+<section class="view" id="ph5" data-title="Phase 5 · Ouverture des carters" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 5</span><h3>Ouverture des carters et sortie de la boîte</h3><span class="dur">≈ 3 h</span></header>
+<div class="phase-body">
+<p>Manuel §5.9 et §5.10.</p>
+<ol class="steps">
+<li><b>Boîte en 1re</b> : déposez la vis hexagonale de retenue de l'arbre secondaire.</li>
+<li><b>Boîte au point mort</b> : déposez le contacteur de point mort et vérifiez que le cran du tambour est visible. Tracez un repère sur le tambour à <b>12 h</b>.</li>
+<li>Sortez l'arbre de sélection en appuyant sur les cliquets.</li>
+<li>Déposez l'isolateur arrière : <b>vis avant d'abord</b>, puis vis arrière. Vis neuves au remontage.</li>
+<li>Déposez les <b>14 vis de carter</b>, dont une cachée derrière le mécanisme de sélection.</li>
+<li>Séparez les demi-carters. Sortez le vilebrequin à la main.</li>
+<li>Marquez chaque fourchette : elle doit revenir à sa place. Chassez les axes de fourchettes par leurs fentes, en alternant les côtés.</li>
+<li>Pressez la boîte hors du carter gauche avec l'extracteur B-43895-1, carter posé sur des cales parallèles.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Ne faites jamais levier dans le plan de joint : un plan marqué fuit ensuite.</li>
+<li>Le 1er pignon de l'arbre primaire a un sens de montage, et les bagues de crabotage aussi. Marquez-les.</li>
+<li>Circlips et cages à aiguilles fendues de la boîte : neufs au remontage (pince J-5586-A).</li>
+<li>Profitez de l'ouverture pour contrôler fourchettes, crabots, tambour, roulements de boîte et de vilebrequin.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph4">← Phase 4</a><a class="pn next" href="#ph6">Phase 6 →</a></nav>
+</section>
+
+<section class="view" id="ph6" data-title="Phase 6 · Roulement de sortie" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph" style="color:var(--crit)">PHASE 6</span><h3>Remplacement du roulement de sortie de boîte (carter droit)</h3><span class="dur">≈ 2 à 3 h</span></header>
+<div class="phase-body">
+<p>Manuel §5.12, p. 5-40 à 5-46. Repères de la vue éclatée officielle « Transmission Gears » entre parenthèses.</p>
+<h4>Dépose</h4>
+<ol class="steps">
+<li>Par l'intérieur du carter, chassez et jetez le joint (13, réf. 12030) en bout du pignon de 5e.</li>
+<li>Posez la plaque B-45847 côté intérieur du carter droit, ses goupilles dans les trous de vis du plan de joint. Passez le boulon HD-35316-4A à travers la plaque et le pignon. Côté extérieur : rondelle HD-35316-7, cuvette HD-35316-11, rondelle plate, écrou.</li>
+<li>Serrez l'écrou pour chasser le pignon de 5e (20) <b>vers l'intérieur</b>.</li>
+<li>Côté extérieur, déposez et jetez le joint spi de carter (14, réf. 12074), puis le circlip du roulement (12, réf. 11161).</li>
+<li>Chassez le roulement (6, réf. 8964) <b>vers l'extérieur</b> : poussoir HD-35316-9 côté intérieur, cuvette HD-35316-11 côté extérieur. <b>Tenez l'ensemble : tout tombe quand le roulement se libère.</b></li>
+<li>Sur le pignon de 5e : déposez le circlip, chassez les 2 cages à aiguilles (17) et jetez le joint torique (11). Retirez à la presse la partie de bague intérieure restée sur le pignon (coin HD-95637-46B et extracteur HD-95635-46).</li>
+</ol>
+<h4>Contrôle et préparation</h4>
+<ol class="steps">
+<li>Nettoyez l'alésage. Contrôlez la lèvre de butée (fissure, choc), l'ovalisation et les rayures.</li>
+<li>Contrôlez le pignon de 5e : dentures, crabots, cannelures de la poulie, filetage de l'écrou.</li>
+<li>Posez 2 cages à aiguilles neuves avec HD-47855, qui vient en butée seul à la bonne profondeur : côté « INNER » <span class="torque">10,6 mm (0,418 in)</span> depuis la face des crabots, puis circlip neuf ; côté « OUTER » <span class="torque">7,2 mm (0,285 in)</span> depuis l'extrémité du pignon.</li>
+</ol>
+<h4>Repose</h4>
+<ol class="steps">
+<li>Tirez le roulement neuf dans le carter avec le poussoir HD-35316-8, jusqu'au contact avec la lèvre de butée. Arrêtez-vous au contact.</li>
+<li>Posez un <b>circlip neuf, chanfrein vers l'extérieur</b>, engagé dans sa gorge sur tout le tour. Huilez le roulement au Formula+ 99851-05.</li>
+<li>Graissez les aiguilles et l'arbre primaire (graisse 99857-97). Montez un joint torique neuf, lubrifié au Formula+, dans la gorge du pignon de 5e.</li>
+<li>Tirez le pignon de 5e dans le roulement depuis l'intérieur, avec le boulon, la rondelle HD-35316-7 et la cuvette HD-35316-12, jusqu'en butée. <b>La bague intérieure du roulement doit être soutenue.</b></li>
+<li>Posez le joint neuf (13) en bout de pignon de 5e, côté filetage, à <span class="torque">0,76 à 1,52 mm</span> de profondeur.</li>
+<li>Posez le joint spi de carter (14) : pilote HD-47856-2 sur la bague intérieure, lèvres huilées au Formula+, joint d'équerre. Vissez l'adaptateur HD-47856-4 de quelques tours seulement (<b>pas à gauche</b>), puis l'installeur HD-47856-1 et l'écrou HD-47856-5. Tenez l'adaptateur et serrez l'écrou à la clé crowfoot HD-47856-7 jusqu'à ce que le joint affleure. Un retrait de <span class="torque">0,76 mm</span> au plus est admis.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques, la phase la plus délicate</p><ul>
+<li><b>Le roulement déposé ne se réutilise jamais</b> : le pignon est chassé à travers sa bague intérieure.</li>
+<li><b>Bague intérieure soutenue</b> pendant la repose du pignon, sinon le roulement neuf est détruit.</li>
+<li><b>Ne serrez pas au-delà du contact</b> en posant le roulement : la lèvre de l'alésage peut casser, et le carter est alors perdu (avertissement du manuel).</li>
+<li>Pas de marteau ni de clé à chocs : uniquement les outils de tirage prévus.</li>
+<li>Comparez le roulement neuf avec l'ancien (référence, dimensions) avant de le poser.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph5">← Phase 5</a><a class="pn next" href="#ph7">Phase 7 →</a></nav>
+</section>
+
+<section class="view" id="ph7" data-title="Phase 7 · Boîte, fermeture carters" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 7</span><h3>Remontage de la boîte et fermeture des carters</h3><span class="dur">≈ 4 h</span></header>
+<div class="phase-body">
+<p>Manuel §5.15 et §5.16.</p>
+<ol class="steps">
+<li>Remontez les arbres avec des circlips et des cages fendues neufs. <b>Cette boîte ne demande aucun calage</b> : toutes les rondelles de butée ont la même référence.</li>
+<li>Pressez le carter gauche sur la boîte (support B-46285, guide B-43985-4, outil de pose B-43985-3), en gardant le carter bien à plat.</li>
+<li>Posez fourchettes et tambour, repère du tambour à 12 h (point mort). Lubrifiez les alésages des fourchettes au Formula+.</li>
+<li>Posez le vilebrequin avec le guide HD-42326-B. Dans le carter droit, montez l'outil d'aide B-45520 pour le cliquet de sélection.</li>
+<li>Boîte en 1re. Graissez les aiguilles du pignon de 5e (99857-97).</li>
+<li>Appliquez une fine couche de <b>pâte grise haute performance 99650-02</b> sur les plans de joint. Assemblez les carters.</li>
+<li>Vis de carter : Loctite 271 sur les derniers filets, <span class="torque">20,3–25 Nm (15–19 ft-lb)</span>. Le manuel ne prévoit pas d'ordre de serrage.</li>
+<li>Contacteur de point mort (Loctite 242) : <span class="torque">11–13 Nm (100–120 in-lb)</span>.</li>
+<li>Remontez l'arbre de sélection en vérifiant le sens du ressort de rappel (figures 5-95 et 5-96 du manuel).</li>
+<li>Vis de retenue de l'arbre secondaire (Loctite 271, boîte en prise) : <span class="torque">44,8–50 Nm (33–37 ft-lb)</span>.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Avant de continuer, <b>passez les 5 rapports à la main</b> en tournant l'arbre primaire, puis revenez au point mort.</li>
+<li>Vilebrequin et boîte doivent tourner librement, sans point dur. Jeu axial du vilebrequin : <span class="torque">0,076–0,330 mm</span>.</li>
+<li>Remettez l'isolateur arrière avec des <b>vis neuves</b>.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph6">← Phase 6</a><a class="pn next" href="#ph8">Phase 8 →</a></nav>
+</section>
+
+<section class="view" id="ph8" data-title="Phase 8 · Remontage moteur" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 8</span><h3>Remontage du moteur sur support</h3><span class="dur">≈ 4 h</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li>Goujons de cylindre, si déposés : jusqu'à l'épaulement, puis <span class="torque">14–27 Nm (10–20 ft-lb)</span>.</li>
+<li>Remontez pistons, cylindres et culasses avec des joints neufs. Vis de culasse, dans l'ordre 1 → 4 : filets et dessous de tête huilés (20W50), <span class="torque">11–14 Nm</span> puis <span class="torque">18–20 Nm</span> ; desserrez tout ; recommencez à <span class="torque">11–14 Nm</span> puis <span class="torque">18–20 Nm</span> ; repère, puis <span class="torque">+90°</span>.</li>
+<li>Boîtes de culbuteurs inférieures : boulons 5/16 <span class="torque">24–30 Nm</span> en croix, vis 1/4 <span class="torque">15–17,5 Nm</span>. Couvercles supérieurs : <span class="torque">13,6–18,9 Nm</span>, joints neufs.</li>
+<li>Distribution : écrou d'arbre de pignon <span class="torque">26–29 Nm + 15–19°</span> (Loctite 271, outil HD-43984). Corps et couvercle de pompe à huile : <span class="torque">11,3–13,6 Nm</span> dans l'ordre du manuel, deux passes.</li>
+<li>Primaire : reposez d'un bloc pignon moteur, chaîne et cloche ; blocage HD-46283. Vis du pignon moteur (Loctite 271) <span class="torque">210–224 Nm (155–165 ft-lb)</span>. Écrou d'embrayage (pas à gauche, face « OUT » vers l'écrou) <span class="torque">94,9–108,5 Nm (70–80 ft-lb)</span>.</li>
+<li>Reposez les disques, le plateau de pression et le circlip. Carter primaire avec joint neuf : <span class="torque">11,3–13,5 Nm</span>, dans l'ordre du manuel.</li>
+<li>Isolateur arrière : vis neuves, <b>vis arrière d'abord</b>, <span class="torque">33,9–36,6 Nm (25–27 ft-lb)</span>. Support de biellette centrale : <span class="torque">40,6–44,7 Nm</span>. Reposez le démarreur.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>La procédure de serrage des culasses comporte un desserrage complet : ne sautez pas cette étape.</li>
+<li>Loctite 271 (rouge) sur les fixations de transmission ; filetages dégraissés avant.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph7">← Phase 7</a><a class="pn next" href="#ph9">Phase 9 →</a></nav>
+</section>
+
+<section class="view" id="ph9" data-title="Phase 9 · Repose moteur" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 9</span><h3>Repose du moteur dans le cadre</h3><span class="dur">≈ 4 à 5 h</span></header>
+<div class="phase-body">
+<p>Manuel §3.6.</p>
+<ol class="steps">
+<li>Retirez sangle et cale, le cadre étant tenu au palan. Montez le moteur au cric jusqu'à l'alignement.</li>
+<li>Axe de pivot du bras oscillant (anti-seize) : <span class="torque">60–62 Nm (44–46 ft-lb)</span>. Vis de pincement du pivot (Loctite 271) : <span class="torque">23–25,8 Nm</span>.</li>
+<li>Passez le reniflard de boîte. Posez le boulon de l'isolateur arrière <b>sans serrer</b>.</li>
+<li>Basculez le moteur et posez le collecteur seul : <span class="torque">8,1–10,8 Nm</span>, cylindre avant d'abord. Remontez le moteur.</li>
+<li>Isolateur avant : engagez le boulon sans serrer, montez le cric par petites touches pour décharger le boulon. Vis et boulon : <span class="torque">66–69 Nm (49–51 ft-lb)</span>.</li>
+<li>Biellette avant : côté moteur d'abord (avec le collier du câble d'embrayage) <span class="torque">33,9–36,6 Nm</span> ; support en V au cadre <span class="torque">13,6–16,3 Nm</span> ; biellette sur le support en V <span class="torque">33,9–36,6 Nm</span>.</li>
+<li>Biellette arrière au cadre, biellette centrale au moteur et boulon de l'isolateur arrière : <span class="torque">33,9–36,6 Nm (25–27 ft-lb)</span>. Retirez le cric.</li>
+<li>Support arrière de silencieux (Loctite 271) : <span class="torque">43,4–48,8 Nm</span>. Laissez le support avant lâche.</li>
+<li>Durites d'huile, du moteur vers l'arrière ; colliers P <span class="torque">4,5–5,6 Nm</span>. Durites du radiateur d'huile.</li>
+<li>Rebranchez l'électricité (alternateur, régulateur, point mort, vitesse, démarreur, solénoïde, manocontact, CKP) et le câble d'embrayage ; réglez-le. Reposez la béquille.</li>
+<li>Silencieux, câbles d'accélérateur, sondes, bobine (<span class="torque">13,6–16,3 Nm</span>), TPS, injecteurs, durite d'essence, cornet, filtre à air, capot d'admission (<span class="torque">1,4–4 Nm</span>).</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li>Respectez l'ordre de serrage des biellettes et des isolateurs : le moteur porte le cadre.</li>
+<li>Vérifiez qu'aucun faisceau ni durite n'est pincé, surtout sous les écopes.</li>
+<li>Le manuel donne deux valeurs pour la biellette centrale côté moteur : 25–27 ft-lb (§3.6) et 30–33 ft-lb (§3.4). Retenez celle du §3.6, qui décrit la repose.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph8">← Phase 8</a><a class="pn next" href="#ph10">Phase 10 →</a></nav>
+</section>
+
+<section class="view" id="ph10" data-title="Phase 10 · Finitions, essai" data-tab="procedure" hidden>
+<div class="progress" aria-hidden="true"><span></span></div>
+<p class="progress-label" aria-live="polite"></p>
+<article class="phase">
+<header><span class="ph">PHASE 10</span><h3>Poulie, courroie, pleins, contrôles et essai</h3><span class="dur">≈ 2 h</span></header>
+<div class="phase-body">
+<ol class="steps">
+<li>Côté droit : entretoise de sortie, puis poulie. Point mort. Loctite 271 sur le filetage, face à collerette légèrement huilée (20W50), collerette côté poulie. Vissez dans le sens inverse des aiguilles d'une montre.</li>
+<li>Serrez à <span class="torque">67,8 Nm (50 ft-lb)</span>, tracez un repère, puis ajoutez <span class="torque">30 à 40°</span>, <b>45° au maximum</b>.</li>
+<li>Plaque de blocage : 2 trous opposés en face des taraudages. Vis <span class="torque">10,2–12,4 Nm (90–110 in-lb)</span>.</li>
+<li>Courroie et garde-courroie. Galet tendeur : écrous du support <span class="torque">45–47 Nm</span>. Jambe de force <span class="torque">34–37 Nm</span>.</li>
+<li>Axe arrière (anti-seize) : <span class="torque">31,2–36,6 Nm</span>, desserrez de 2 tours, puis <span class="torque">65–70,5 Nm</span>. Vis de pincement : <span class="torque">54–61 Nm</span>. Cache-pignon : <span class="torque">1,4–4 Nm</span>.</li>
+<li>Repose-pieds, sabot, filtre à huile neuf. Huile moteur : <b>2,4 l avec le filtre</b>.</li>
+<li>Bouchon de vidange primaire (joint torique 11105 neuf, Loctite 565) : <span class="torque">19–40,7 Nm</span>. Remplissez au Formula+, environ <b>0,95 l</b>.</li>
+<li>Niveau primaire et boîte : moto <b>droite et de niveau</b>, couvercle d'inspection déposé. Le niveau doit affleurer <b>le bas du ressort diaphragme</b>. Couvercle avec joint neuf, serrage en croix <span class="torque">9,5–12 Nm</span>.</li>
+<li>Rebranchez la pompe à essence, reposez les écopes, puis la batterie (câble + d'abord) et la selle.</li>
+<li>Démarrez. Contrôlez la pression d'huile, les fuites, le témoin de point mort et les 5 rapports, roue arrière levée.</li>
+<li>Essai routier de 10 à 20 km, à charge progressive. Au retour, cherchez les fuites et recontrôlez les niveaux.</li>
+</ol>
+<div class="crit"><p class="ttl">Points critiques</p><ul>
+<li><b>Ne desserrez jamais l'écrou de poulie pour aligner la plaque.</b> Retournez la plaque (4 trous) pour trouver un alignement.</li>
+<li>Vis de plaque : 3 remontages au maximum, sinon vis neuves identiques.</li>
+<li><b>Ne remplissez pas trop le primaire</b> : l'embrayage colle et le point mort devient difficile à trouver.</li>
+<li>Le manuel donne Loctite 271 dans la procédure de l'écrou de poulie et 272 dans son tableau : les deux sont des freins-filets forts, la procédure fait foi.</li>
+<li>Après remontage du haut moteur, suivez les consignes de rodage. Contrôle à 500 km : fuites, niveaux, aimant, couples de la poulie et des supports moteur.</li>
+</ul></div>
+</div>
+</article>
+<nav class="prevnext" aria-label="Phases"><a class="pn" href="#ph9">← Phase 9</a><a class="pn next" href="#procedure">Terminé →</a></nav>
+</section>
+
+</main>
+<nav class="tabbar" aria-label="Navigation principale"><a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><a href="#analyse" data-tab="analyse"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Analyse</span></a><a href="#procedure" data-tab="procedure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg><span>Étapes</span></a><a href="#couples" data-tab="couples"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0-5.3 5.2L3 17v4h4l6.3-6.2a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Couples</span></a><a href="#kit" data-tab="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Pièces</span></a></nav>
+<script>
+(function(){
+  var KEY='xb12ss-site-';
+  var store={get:function(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}},
+             set:function(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}},
+             del:function(k){try{localStorage.removeItem(KEY+k)}catch(e){}}};
+  var views=[].slice.call(document.querySelectorAll('.view'));
+  var titleEl=document.getElementById('viewTitle'), backEl=document.getElementById('back');
+
+  function viewFor(id){
+    if(!id)return null;
+    var el=document.getElementById(id);
+    if(!el)return null;
+    return el.classList.contains('view')?el:el.closest('.view');
+  }
+  function show(){
+    var id='accueil';try{id=decodeURIComponent(location.hash.slice(1))||'accueil'}catch(e){}
+    var v=viewFor(id)||document.getElementById('accueil');
+    views.forEach(function(x){x.hidden=(x!==v)});
+    titleEl.textContent=v.getAttribute('data-title');
+    var isPhase=/^ph\d+$/.test(v.id);
+    backEl.hidden=(v.id==='accueil');
+    backEl.setAttribute('href',isPhase?'#procedure':'#accueil');
+    backEl.textContent=isPhase?'‹ Phases':'‹ Accueil';
+    var tab=v.getAttribute('data-tab');
+    document.querySelectorAll('.tabbar a').forEach(function(a){
+      var on=a.getAttribute('data-tab')===tab; a.classList.toggle('on',on);
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    var target=document.getElementById(id);
+    if(target&&target!==v){target.scrollIntoView()}else{window.scrollTo(0,0)}
+    if(isPhase)updatePhase(v);
+    if(v.id==='procedure')updateList();
+  }
+
+  // Étapes à cocher dans chaque phase
+  function stepsOf(v){return [].slice.call(v.querySelectorAll('ol.steps > li'))}
+  function updatePhase(v){
+    var s=stepsOf(v), d=s.filter(function(li){return li.classList.contains('done')}).length;
+    var bar=v.querySelector('.progress span'), lab=v.querySelector('.progress-label');
+    if(bar)bar.style.width=(s.length?100*d/s.length:0)+'%';
+    if(lab)lab.textContent=d+' / '+s.length+' étapes faites';
+  }
+  function updateList(){
+    document.querySelectorAll('.phase-list .count').forEach(function(c){
+      var v=document.getElementById('ph'+c.getAttribute('data-phase'));
+      var s=stepsOf(v), d=s.filter(function(li){return li.classList.contains('done')}).length;
+      c.textContent=d+'/'+s.length; c.classList.toggle('done',s.length>0&&d===s.length);
+    });
+  }
+  views.filter(function(v){return /^ph\d+$/.test(v.id)}).forEach(function(v){
+    stepsOf(v).forEach(function(li,i){
+      var k='step-'+v.id+'-'+i;
+      li.setAttribute('role','checkbox'); li.tabIndex=0;
+      function set(on){li.classList.toggle('done',on);li.setAttribute('aria-checked',on?'true':'false')}
+      set(store.get(k)==='1');
+      function toggle(e){
+        if(e.target.closest('a'))return;
+        var on=!li.classList.contains('done'); set(on);
+        if(on)store.set(k,'1');else store.del(k);
+        updatePhase(v);
+      }
+      li.addEventListener('click',toggle);
+      li.addEventListener('keydown',function(e){if(e.target!==li)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(e)}});
+    });
+  });
+
+  // Listes de pièces et fiche d'intervention
+  document.querySelectorAll('ul.check input[type=checkbox]').forEach(function(cb){
+    if(store.get('chk-'+cb.id)==='1')cb.checked=true;
+    cb.addEventListener('change',function(){cb.checked?store.set('chk-'+cb.id,'1'):store.del('chk-'+cb.id)});
+  });
+  document.querySelectorAll('.sheet input,.sheet textarea,.rec input').forEach(function(f){
+    var v=store.get('f-'+f.id); if(v!==null)f.value=v;
+    f.addEventListener('input',function(){store.set('f-'+f.id,f.value)});
+  });
+  var reset=document.getElementById('resetAll');
+  if(reset)reset.addEventListener('click',function(){
+    if(reset.dataset.armed!=='1'){var label=reset.textContent;reset.dataset.armed='1';reset.textContent='Toucher encore pour confirmer';
+      setTimeout(function(){reset.dataset.armed='';reset.textContent=label},4000);return}
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY)===0)localStorage.removeItem(k)})}catch(e){}
+    location.reload();
+  });
+
+  // Recherche dans les couples
+  var q=document.getElementById('torqueSearch');
+  if(q)q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase();
+    document.querySelectorAll('#couples tbody tr').forEach(function(tr){
+      if(tr.querySelector('th')){tr.hidden=t!=='';return}
+      tr.hidden=t!==''&&tr.textContent.toLowerCase().indexOf(t)<0;
+    });
+  });
+
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
